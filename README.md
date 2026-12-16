@@ -27,7 +27,64 @@ x ∈ P³  ──HMSurface──►   A_x ⊂ P⁴   (smooth, degree 10, (1,5)-p
   the reconstructed curve. The curve is recovered from its (rational) **absolute
   Igusa invariants**.
 
-## Files
+## Repository layout
+
+The repository supports a paper with three sources of examples of 2-dimensional mod-ℓ
+Galois representations of real quadratic fields, each matched to Hilbert modular forms.
+
+```
+src/                 the library: HM (1,5) and Gross–Popescu (1,11) pipelines, reduction, heights
+tests/               pipeline tests (x ∈ P³ → curve; (1,11) pipeline; number-field example)
+examples/siegel/     source 1: curves from points of the (1,5) and (1,11) Siegel moduli spaces,
+                     and the mod-11 analysis of Curve A
+examples/induced/    source 2: genus-2 curves over Q with A[p] induced from F = Q(√d)
+                     (Goal 1 matching; Goal 2 modularity of idx 33; the mod-5 idx-5 example)
+examples/torsion/    source 3: the 39 Nartz curves with A[ℓ]^ss = 1 + χ_ℓ + σ
+evidence/            banked outputs of the torsion matches and certificates, self-checked
+scratch/             exploratory, superseded and diagnostic scripts, kept for the record
+magma110_patch/      workaround for Magma issue #110, needed for the three largest Q(√3) spaces
+```
+
+**Run everything from the repository root** (`magma examples/torsion/validate.m`, not
+`cd examples/torsion && magma validate.m`): scripts load their data and import `src/` by
+paths relative to the root. Run outputs are written to the root and are git-ignored.
+
+`./run_tests.sh` is the test gate; see its header, and `CLAUDE.md` for why it checks
+sentinels rather than exit codes.
+
+## Where each result is proved
+
+The paper column is filled in once the paper's numbering settles.
+
+| Result | Script(s) | Output / evidence | Paper |
+|---|---|---|---|
+| **Source 1 — Siegel moduli** | | | |
+| `x ∈ P³` gives a curve whose Jacobian has a rational cyclic 5-isogeny | `src/Genus2Curve.m` | `tests/test.m` (gate) | |
+| (1,11) Gross–Popescu pipeline | `src/GP11Curve.m` | `tests/test_gp11.m` | |
+| `Q(√2)` (1,5) survivors and their Frobenius data | `examples/siegel/search_quadratic*.m`, `analyze_survivors.m`, `data_qsqrt2.m` | `examples/siegel/data_qsqrt2.txt` | |
+| `Q(√5)` (1,11) Curve A | `examples/siegel/search_qsqrt5_gp11*.m`, `verify_curveA.m`, `data_qsqrt5_gp11.m` | `examples/siegel/results_gp11.md` | |
+| Mod-11 representations of Curve A | see `examples/siegel/results_mod11_serre.md` | `*_out.txt` next to each script | |
+| **Source 2 — induced from `F`** | | | |
+| Goal 1: 25 of 75 entries matched to Hilbert newforms | `examples/induced/kernel_sweep.m`, `goal1_sweep.m` | `kernel_sweep_out.txt`, `goal1_results.txt` | |
+| idx 33: `A[7]` induced and irreducible | `examples/induced/goal2_image.m` | `goal2_image_out.txt` | |
+| idx 33: images contain `SL₂(F₄₉)` | `examples/induced/goal2_step3.m` | `goal2_step3_out.txt` | |
+| idx 33: `σ_A = ρ̄_f` over `F` | `examples/induced/goal2_step2.m`, `weilres_qsqrt10_c.m` | `goal2_step2_out.txt`, `weilres_qsqrt10_c_out.txt` | |
+| idx 33: `A[7] ≅ Ind ρ̄_f` (GRH) | `examples/induced/goal2_grh.m` | `goal2_grh_out.txt` | |
+| idx 5 (mod 5): trace certificate (GRH) | `examples/induced/goal2_mod5_idx5.m`, `goal2_mod5_idx5_cert2.m` | `goal2_mod5_idx5*_out.txt` | |
+| **Source 3 — torsion (39 curves)** | | | |
+| Dataset transcribed faithfully | `examples/torsion/verify_transcription.py` | needs `examples.json` (not committed) | |
+| `A[ℓ]^ss = 1 + χ_ℓ + σ` for all 39 | `examples/torsion/validate.m` | gate | |
+| All 39 matched to Hilbert newforms | `examples/torsion/kernel_torsion.m` | `evidence/matches/` | |
+| `σ ≅ ρ̄_f` for 37 of 39 (GRH) | `examples/torsion/grh_kernel.m` | `evidence/certificates/` | |
+| Explicit forms for 881.1 and 14303.1 | `examples/torsion/sweep.m`, `grh_881.m`, `grh_14303.m` | `examples/torsion/hecke_cutters.m` | |
+| Lifting hypothesis: Hecke matrices are ℓ-integral | `examples/torsion/verify_lattice.m` | gate | |
+| No `σ` is dihedral | `examples/torsion/image_probe.m` | `evidence/image/` | |
+| Hecke fields have degree > 1 | `examples/torsion/ladic_degree.m` | `evidence/ladic/` | |
+
+Detailed write-ups: `examples/torsion/results_torsion_hmf.md`, `examples/induced/writeup.md`,
+`examples/siegel/results_mod11_serre.md`.
+
+## Library (`src/`)
 
 | File              | Role |
 |-------------------|------|
@@ -37,19 +94,14 @@ x ∈ P³  ──HMSurface──►   A_x ⊂ P⁴   (smooth, degree 10, (1,5)-p
 | `Genus2Curve.m`   | Top-level driver `Genus2Curve(x : K := ...)`: `x → τ → curve/K` via Igusa invariants recognized in `K` (default `K = ℚ`; any number field supported). |
 | `Reduction.m`     | Good-reduction-at-5 filter, conductor (per-prime over a number field), minimal quadratic twist, Frobenius polynomials. |
 | `Heights.m`       | Enumerate `P³(K)` points (`K` quadratic) by increasing Weil height. |
-| `search_quadratic.m` | Screening: enumerate non-rational `ℚ(√2)`-points by height, keep genuine-`K`, simple (`End=ℤ`), potential-good-at-5 curves; save to `survivors.m`. |
-| `search_quadratic_ext.m` | Extended search: retries first 30 points with Trials=300, then screens up to 300 points; deduplicates against `survivors.m`. |
-| `analyze_survivors.m` | Heavy per-survivor analysis (descent, minimal twist, conductor, Frobenius-at-5) reusing the saved invariants — no second period computation. |
-| `data_qsqrt2.m`   | Frobenius L-polynomials for all 27 Q(√2) survivors. Uses improved `TryReduceModP` with O_K-shifts and Möbius transforms. |
 | `GP11.m`          | Gross–Popescu (1,11) construction: Heisenberg generators, intertwining matrix, `PencilFromTorsion`, early finite-diff inversion (superseded). |
 | `InversionGP11.m` | Production (1,11) inversion: analytic-Jacobian port of `InversionFast.m`. `InvertGP11Fast`. |
-| `search_qsqrt5_gp11.m` | (1,11) screening over `ℚ(√5)` D₂-locus points; saves to `survivors_qsqrt5_gp11.m`. |
-| `search_qsqrt5_gp11_ext.m` | Extended (1,11) search to 200 points with deduplication. |
-| `data_qsqrt5_gp11.m` | Frobenius L-polynomials for the 3 K-isomorphism classes of Q(√5) (1,11) survivors. |
-| `verify_curveA.m` | Standalone verification of Curve A: conductor + Frobenius spot-check (~8 s). |
-| `results_gp11.md` | Summary of (1,11) search results, conductor data, and Weierstrass model note. |
-| `test.m`          | Checks the reconstructed curve has a **rational cyclic 5-isogeny**. |
-| `test_quadratic.m`| Example: reconstructs a curve over `ℚ(√2)` from `x = [1, √2, 3, 4]`. |
+| `GP11Curve.m`     | (1,11) driver: D₂ torsion point → pencil → `τ` → genus-2 curve. |
+
+Searches over the Siegel moduli spaces live in `examples/siegel/`: `search_quadratic.m`
+(screen `ℚ(√2)`-points by height, keep genuine-`K`, simple, potential-good-at-5 curves) and
+`search_quadratic_ext.m`, then `analyze_survivors.m` and `data_qsqrt2.m`; the (1,11) analogues
+`search_qsqrt5_gp11.m`, `search_qsqrt5_gp11_ext.m`, `data_qsqrt5_gp11.m`, `verify_curveA.m`.
 
 ## Dependencies
 
@@ -72,14 +124,14 @@ parent/
 
 ```magma
 // Build the curve from a P^3 point:
-magma
-> load "Genus2Curve.m";
+magma                             // started from the repository root
+> load "src/Genus2Curve.m";
 > C := Genus2Curve([1,2,3,4]);
 > C;
 Hyperelliptic Curve defined by y^2 = 12*x^6 + 4*x^5 + 36*x^4 + 12*x^3 + 39*x^2 + 8*x + 16 over Rational Field
 
 // Run the 5-isogeny test:
-magma Genus2Curve.m test.m
+magma tests/test.m
 ```
 
 ### Over a number field
@@ -90,13 +142,13 @@ the Igusa invariants are recognized in `K`, and the curve is descended to `K`
 (Mestre's algorithm):
 
 ```magma
-> load "Genus2Curve.m";
+> load "src/Genus2Curve.m";
 > K<s2> := QuadraticField(2);
 > C, QI := Genus2Curve([K| 1, s2, 3, 4] : K := K);   // Embedding := 1 -> s2 |-> +1.41421...
 > BaseRing(C);     // Q(sqrt2) -- the curve descends (no Mestre obstruction here)
 ```
 
-or `magma Genus2Curve.m test_quadratic.m`. Notes:
+or `magma tests/test_quadratic.m`. Notes:
 - Over a number field only some embeddings yield a positive-definite period τ (which
   ones is `x`-dependent). `Embedding := 0` (default) auto-tries the embeddings and
   uses the first that works; `Embedding := i` forces the `i`-th (roots of `K`'s
@@ -109,10 +161,10 @@ or `magma Genus2Curve.m test_quadratic.m`. Notes:
 
 ### Good reduction at 5 and conductor
 
-`Reduction.m` provides:
+`src/Reduction.m` provides:
 
 ```magma
-import "Reduction.m": PotentialGoodReductionAt5, GoodReductionAt5, ReductionReport;
+import "src/Reduction.m": PotentialGoodReductionAt5, GoodReductionAt5, ReductionReport;
 PotentialGoodReductionAt5(QI, K);   // cheap, model-free filter from the Igusa invariants
 GoodReductionAt5(C);                // definitive (conductor exponent 0 at p | 5)
 ReductionReport(C);                 // status at 5 + conductor exponents per bad prime
@@ -130,7 +182,7 @@ ReductionReport(C);                 // status at 5 + conductor exponents per bad
 
 ### Searching a family
 
-`search_quadratic.m` enumerates `ℚ(√2)`-points of `P³` in **increasing height order**
+`examples/siegel/search_quadratic.m` enumerates `ℚ(√2)`-points of `P³` in **increasing height order**
 (`Heights.m`: `BoundedHeightPoints`), and for each computes the Igusa invariants
 (`Genus2Invariants` — the period computation **without** the Mestre descent, the cheap
 way to screen), keeps only those with good reduction at 5, and ranks survivors by a

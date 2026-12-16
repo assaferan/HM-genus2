@@ -52,7 +52,7 @@ echo
 echo "== Python (compile only) =="
 if command -v python3 >/dev/null 2>&1; then
   py_fail=0
-  for f in *.py; do
+  for f in $(git ls-files '*.py' 2>/dev/null); do
     [ -e "$f" ] || continue
     RAN=$((RAN+1))
     if python3 -m py_compile "$f" 2>"$LOGDIR/py.log"; then pass "py_compile $f"
@@ -65,23 +65,23 @@ fi
 
 echo
 echo "== Dataset transcription (no Magma) =="
-# torsion_data.m vs the source examples.json. Skips when the dataset is not present locally
+# examples/torsion/torsion_data.m vs the source examples.json. Skips when the dataset is not present locally
 # (it is collaborators' data and is not committed); everything downstream depends on this
 # transcription being faithful, so check it whenever the file is available.
-if [ -x ./verify_transcription.py ] && command -v python3 >/dev/null 2>&1; then
-  tr_out=$(./verify_transcription.py 2>&1)
+if [ -x ./examples/torsion/verify_transcription.py ] && command -v python3 >/dev/null 2>&1; then
+  tr_out=$(./examples/torsion/verify_transcription.py 2>&1)
   case "$tr_out" in
-    *"TRANSCRIPTION: ALL PASS"*) RAN=$((RAN+1)); pass "verify_transcription.py ($(echo "$tr_out" | sed -n 's/^TRANSCRIPTION: ALL PASS (\(.*\))$/\1/p'))" ;;
-    *"TRANSCRIPTION: SKIP"*)     skip "verify_transcription.py -- examples.json not present" ;;
-    *)                           RAN=$((RAN+1)); fail "verify_transcription.py"; echo "$tr_out" | sed 's/^/      | /' ;;
+    *"TRANSCRIPTION: ALL PASS"*) RAN=$((RAN+1)); pass "examples/torsion/verify_transcription.py ($(echo "$tr_out" | sed -n 's/^TRANSCRIPTION: ALL PASS (\(.*\))$/\1/p'))" ;;
+    *"TRANSCRIPTION: SKIP"*)     skip "examples/torsion/verify_transcription.py -- examples.json not present" ;;
+    *)                           RAN=$((RAN+1)); fail "examples/torsion/verify_transcription.py"; echo "$tr_out" | sed 's/^/      | /' ;;
   esac
 else
-  skip "verify_transcription.py -- needs python3"
+  skip "examples/torsion/verify_transcription.py -- needs python3"
 fi
 
 echo
 echo "== Banked evidence (no Magma) =="
-# Checks evidence/ against torsion_data.m: every match complete and correctly labelled, every
+# Checks evidence/ against examples/torsion/torsion_data.m: every match complete and correctly labelled, every
 # certificate MODULAR with 0 disagreements. Guards against banking a stale header from a killed
 # run, or transposing a curve with its conjugate. Text-only, well under a second.
 RAN=$((RAN+1))
@@ -94,28 +94,28 @@ fi
 echo
 echo "== Magma: self-contained gate (no CHIMP) =="
 # Dataset structure + conductor-norm validation over all 39 curves.
-run_magma "validate.m (dataset + 1+chi+sigma structure)" "VALIDATE: ALL PASS" validate.m
+run_magma "examples/torsion/validate.m (dataset + 1+chi+sigma structure)" "VALIDATE: ALL PASS" examples/torsion/validate.m
 # Kernel-intersection matcher: reproduce the known 14303.1 match (survivor=1, control=0).
-run_magma "test_kernel.m (kernel matcher: 14303.1 survivor/control)" "KERNEL TEST: PASS" test_kernel.m
+run_magma "examples/torsion/test_kernel.m (kernel matcher: 14303.1 survivor/control)" "KERNEL TEST: PASS" examples/torsion/test_kernel.m
 # GRH certificate from the survivor eigenvector: reproduce 14303.1 MODULAR (small bound).
-run_magma "grh_kernel.m (14303.1 GRH cert, BOUND=60)" "GRH-KERNEL CERT 14303.1: MODULAR" idx:=3 BOUND:=60 grh_kernel.m
+run_magma "examples/torsion/grh_kernel.m (14303.1 GRH cert, BOUND=60)" "GRH-KERNEL CERT 14303.1: MODULAR" idx:=3 BOUND:=60 examples/torsion/grh_kernel.m
 # Generalized-eigenspace degree bound (§4f): 14303.1 must give dim G = [E_lambda:Q_l] = 5. ~3 s.
-run_magma "ladic_degree.m (14303.1 dim G = 5)" "dimG=5 degree>=5 NOT-ELLIPTIC" idx:=3 ladic_degree.m
+run_magma "examples/torsion/ladic_degree.m (14303.1 dim G = 5)" "dimG=5 degree>=5 NOT-ELLIPTIC" idx:=3 examples/torsion/ladic_degree.m
 # Hecke matrices must be l-INTEGRAL. This underwrites two things at once: the reduction
 # T_P -> T_P mod l that every certificate depends on, and the Hecke-stable Z_(l)-lattice that
 # lets Deligne-Serre lift the survivor to a characteristic-0 newform (§4b). ~35 s.
-run_magma "verify_lattice.m (Hecke matrices l-integral)" "LATTICE: ALL PASS" verify_lattice.m
+run_magma "examples/torsion/verify_lattice.m (Hecke matrices l-integral)" "LATTICE: ALL PASS" examples/torsion/verify_lattice.m
 # Image probe (§4b): sigma must look large-image, not dihedral -- the check that rules out the
 # easy unconditional (GRH-free) route. One curve at a small bound; instant.
-run_magma "image_probe.m (14303.1 not dihedral)" "IMAGE PROBE: DONE" idx:=3 BOUND:=200 image_probe.m
+run_magma "examples/torsion/image_probe.m (14303.1 not dihedral)" "IMAGE PROBE: DONE" idx:=3 BOUND:=200 examples/torsion/image_probe.m
 
 echo
 echo "== Magma: full-pipeline gate (needs CHIMP) =="
 if [ "${RUN_CHIMP_TESTS:-1}" != "1" ]; then
   skip "RUN_CHIMP_TESTS=0 -- full-pipeline test disabled"
 elif [ -f "../CHIMP/CHIMP.spec" ]; then
-  # test.m needs Genus2Curve in scope; it prints "PASS: ..." and errors otherwise.
-  run_magma "test.m (x in P^3 -> genus-2 curve, 5-isogeny)" "PASS: Jac(C) admits a rational cyclic 5-isogeny" Genus2Curve.m test.m
+  # tests/test.m imports Genus2Curve from src/; it prints "PASS: ..." and errors otherwise.
+  run_magma "tests/test.m (x in P^3 -> genus-2 curve, 5-isogeny)" "PASS: Jac(C) admits a rational cyclic 5-isogeny" tests/test.m
 else
   skip "../CHIMP/CHIMP.spec not found -- full-pipeline test needs CHIMP as a sibling checkout"
 fi

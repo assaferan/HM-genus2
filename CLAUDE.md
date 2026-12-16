@@ -36,16 +36,27 @@ least-squares problem for the three entries of `τ`.
 
 ## Files
 
-| File              | Role |
-|-------------------|------|
-| `HMsurface.m`     | Builds the HM bundle and the abelian surface `A_x = HMSurface(F, x)`; defines the reference `ThetaPt` embedding. |
-| `Inversion.m`     | Reference inverse `x_to_tau`: finite-difference Gauss–Newton (`FindTau`) with random restarts and verification (`verify_tau`). |
-| `InversionFast.m` | Optimized inverse `x_to_tau_fast`: analytic Jacobian (`ThetaJet`), Levenberg–Marquardt (`FindTauFast`), adaptive lattice truncation. **This is the one used in production.** |
-| `Genus2Curve.m`   | Top-level driver: `x → τ → curve` via CHIMP's `ReconstructCurve`. |
-| `test.m`          | Smoke test: from `x = [1,2,3,4]`, check the Jacobian has 5-torsion. |
-| `run_tests.sh`    | The test gate (sentinel-based; see **Testing & CI**). Runs `validate.m`, the CHIMP pipeline test, and `py_compile`. |
+Layout (see `README.md` for the full table of which script proves which result):
+
+| Path | Role |
+|------|------|
+| `src/` | The library. `HMsurface.m` (HM bundle, `HMSurface(F, x)`, reference `ThetaPt`), `Inversion.m` (reference `x_to_tau`), `InversionFast.m` (production `x_to_tau_fast`), `Genus2Curve.m` (driver `x → τ → curve` via CHIMP), `Reduction.m`, `Heights.m`, and the (1,11) `GP11.m`, `InversionGP11.m`, `GP11Curve.m`. |
+| `tests/` | `test.m` (from `x = [1,2,3,4]`, the Jacobian has a rational 5-isogeny), `test_gp11.m`, `test_quadratic.m`. |
+| `examples/siegel/` | Source 1: searches over the (1,5) and (1,11) moduli spaces, and Curve A's mod-11 analysis. |
+| `examples/induced/` | Source 2: curves over Q with `A[p]` induced from a real quadratic `F` (Goal 1, Goal 2 / idx 33, mod-5 idx 5). |
+| `examples/torsion/` | Source 3: the 39 Nartz curves; matches, GRH certificates, `validate.m`. |
+| `evidence/` | Banked match/certificate outputs, checked by `verify_evidence.sh`. |
+| `scratch/` | Exploratory and superseded scripts, kept for the record; not cited by any result. |
+| `run_tests.sh` | The test gate (sentinel-based; see **Testing & CI**). |
 | `.github/workflows/ci.yml` | Self-hosted-runner CI that calls `run_tests.sh`. |
-| `*.sig`           | Magma-generated attach caches — **not source**, safe to ignore/regenerate. |
+| `*.sig` | Magma-generated attach caches — **not source**, safe to ignore/regenerate. |
+
+**Paths.** Every script is run from the repository root, and its `load`/`import` paths are
+relative to the root (`load "examples/torsion/torsion_data.m"`, `import "src/Reduction.m"`).
+Inside `src/`, imports are relative to `src/` itself, because Magma resolves a package's
+imports from the package file's directory but a top-level script's from the working
+directory. A script that imports from `src/` must `AttachSpec("../CHIMP/CHIMP.spec")` first:
+the `AttachSpec` inside `src/Genus2Curve.m` does not run when the file is imported.
 
 ## Key functions
 
@@ -68,7 +79,7 @@ least-squares problem for the three entries of `τ`.
 ## Dependencies
 
 - **Magma** (the HM bundle, theta sums, scheme/ideal machinery are all Magma).
-- **CHIMP** — attached in `Genus2Curve.m` via
+- **CHIMP** — attached in `src/Genus2Curve.m` via
   `AttachSpec("../CHIMP/CHIMP.spec")`. Provides `ComplexFieldExtra`,
   `RationalsExtra`, and `ReconstructCurve`. **CHIMP must be checked out as a
   sibling directory** (`../CHIMP`).
@@ -76,24 +87,23 @@ least-squares problem for the three entries of `τ`.
 ## Running
 
 ```magma
-// Build a curve from a P³ point:
-magma Genus2Curve.m          // defines Genus2Curve; call Genus2Curve([1,2,3,4]);
+// From the repository root. Build a curve from a P³ point:
+magma
+> load "src/Genus2Curve.m";
+> Genus2Curve([1,2,3,4]);
 
 // Smoke test:
-magma test.m
+magma tests/test.m
 ```
-
-Note `test.m` calls `Genus2Curve(x)` — load `Genus2Curve.m` first (or attach it)
-so the function is in scope.
 
 ## Testing & CI
 
 The test gate is **`./run_tests.sh`** (run from the repo root). It runs:
 
 - `py_compile` on the Python scripts,
-- `validate.m` — dataset + `1+χ+σ` structure check over all 39 curves
+- `examples/torsion/validate.m` — dataset + `1+χ+σ` structure check over all 39 curves
   (self-contained, no CHIMP, ~10 s),
-- `test.m` — the full `x → curve → 5-isogeny` pipeline **only when
+- `tests/test.m` — the full `x → curve → 5-isogeny` pipeline **only when
   `../CHIMP/CHIMP.spec` exists** (otherwise auto-skipped).
 
 Knobs: `RUN_CHIMP_TESTS=0` skips the slow full-pipeline test; `MAGMA=/path/to/magma`
@@ -101,7 +111,7 @@ overrides the binary.
 
 **Gotcha that shapes the whole gate: Magma always exits 0 — even on a runtime
 error.** CI therefore cannot use exit codes. Each Magma gate script instead prints
-a unique **success sentinel** on the happy path (e.g. `validate.m` prints
+a unique **success sentinel** on the happy path (e.g. `examples/torsion/validate.m` prints
 `VALIDATE: ALL PASS (39/39 curves)`, `test.m` prints `PASS: Jac(C) admits ...`),
 and `run_tests.sh` treats a gate as PASS iff its combined output contains that
 sentinel **and** no error marker. **Any new test script must print its own
