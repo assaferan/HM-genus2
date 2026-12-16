@@ -2,16 +2,19 @@
 // by the kernel survivor, WITHOUT isolating the eigenform (no NewformDecomposition).
 //
 // Key fact (multiplicity one): at the maximal ideal m cut out by the fingerprint system
-// T_P |-> t_P (mod l), the m-adic Hecke module is free of rank 1, so the mod-l GENERALIZED
-// eigenspace G has  dim_{F_l} G = [E_lambda : Q_l]  (lambda|l the fingerprint prime, residue
-// degree 1).  Since  [E:Q] = sum_{lambda|l} [E_lambda:Q_l] >= [E_lambda:Q_l] = dim G,
-//   dim G > 1   =>   [E:Q] > 1   (newform not rational; sigma not from an elliptic curve).
-// A 1-dim survivor (exact eigenspace) rules out other congruent forms, so G is pure.
+// T_P |-> t_P (mod l), the m-adic Hecke module is free of rank 1 over T_m, so the mod-l
+// GENERALIZED eigenspace G has  dim_{F_l} G = rank T_m = sum_f [E_{f,lambda} : Q_l], summed
+// over the newform orbits f congruent mod m (lambda|l the prime m picks out, residue degree 1).
+// Multiplicity one does NOT exclude congruences: it only makes the exact eigenspace G[m]
+// 1-dimensional.  So
+//   dim G > 1   =>   [E:Q] > 1 for one newform,  OR  >= 2 newforms congruent mod m.
+// The NOT-ELLIPTIC tag printed below means only "dim G > 1"; it certifies [E:Q] > 1 only
+// when a congruence is excluded by other means (e.g. the char-0 eigenform is known).
 //
 // dim G is computed by the increasing chain of NESTED KERNELS
 //   E_1 = survivor,   E_{k+1} = { w : w*(T_i - c_i) in E_k for all i },   G = lim E_k,
 // i.e. the same F_l linear algebra as the survivor -- it SCALES to the giant dimensions.
-// (For dim G = 1, lambda is split/residue-degree-1 and a_P in Z_l; then an l-adic min-poly
+// (For dim G = 1, lambda is unramified of residue degree 1, no congruence, and a_P in Z_l; then an l-adic min-poly
 // recognition is attempted, but only at small dim -- that branch is O(dim^3) and does NOT scale.)
 //
 // Usage:  magma idx:=3 ladic_degree.m
@@ -91,12 +94,12 @@ for e in elist do
   printf "  GENERALIZED-EIGENSPACE dim = [E_lambda:Q_l] = %o\n", dimG;
 
   if dimG gt 1 then
-    printf "  RESULT: [E:Q] >= %o > 1  =>  matched newform NOT rational; sigma does not arise from an elliptic curve.\n", dimG;
+    printf "  RESULT: dim G = %o > 1  =>  [E:Q] >= %o, OR >= 2 newforms congruent mod l (not distinguished here).\n", dimG, dimG;
     printf "LADIC-DEG %-11o idx=%o l=%o e=%o dim=%o dimG=%o degree>=%o NOT-ELLIPTIC\n", lab, idx, l, e, dm, dimG, dimG;
     exit;
   end if;
 
-  printf "  dim G = 1 (lambda split, residue degree 1): a_P in Z_l -- generalized-eigenspace test inconclusive.\n";
+  printf "  dim G = 1 (lambda unramified, residue degree 1, no congruence): a_P in Z_l -- generalized-eigenspace test inconclusive.\n";
   if dm gt RECOG_MAXDIM then
     printf "  RESULT: INCONCLUSIVE at dim %o (l-adic recognition is O(dim^3), does not scale; would need eigenform isolation).\n", dm;
     printf "LADIC-DEG %-11o idx=%o l=%o e=%o dim=%o dimG=1 degree>=1 INCONCLUSIVE-SPLIT-BIGDIM\n", lab, idx, l, e, dm;
