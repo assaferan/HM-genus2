@@ -9,7 +9,7 @@
 //      GL2(R) transform that equidistributes the roots, approximate by GL2(O_K).
 //      This is the most principled approach and can be iterated.
 //
-// Run: magma reduce_curveA.m
+// Run: magma scratch/siegel/reduce_curveA.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

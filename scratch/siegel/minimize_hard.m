@@ -1,7 +1,7 @@
 // minimize_hard.m -- get A_recon's good Euler factor at the 4 badly-non-minimal primes
 // (3 inert, 5 ramified, one prime|19, one prime|191) via greedy v_P(disc) minimization.
 //
-// Run: magma minimize_hard.m
+// Run: magma scratch/siegel/minimize_hard.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

@@ -6,7 +6,7 @@
 // Euler factors: A_true's L_P = chi_g-twist of A_recon's (from frobdata): L_P^true(T)=L_P^rec(chi_g(P)T).
 // Degree 8 over Q, motivic weight 1 => gamma = [0,0,0,0,1,1,1,1], weight 2. Factor at 2 = 1 (additive).
 //
-// Run: magma cfe_conductor.m
+// Run: magma scratch/siegel/cfe_conductor.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

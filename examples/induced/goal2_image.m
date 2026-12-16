@@ -9,7 +9,7 @@
 //  (c) Classify the projective image of sigma in GL_2(F_49) by Dickson:
 //      reducible / dihedral / exceptional / BIG (contains PSL_2(F_7)).
 //
-// Run: magma goal2_image.m
+// Run: magma examples/induced/goal2_image.m
 
 SetColumns(0);
 F<w> := QuadraticField(10);

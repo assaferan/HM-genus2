@@ -2,7 +2,7 @@
 // at parallel weight 2, prime level. Times space setup, Dimension(NewSubspace), and one
 // Hecke operator, for split primes of increasing norm, to extrapolate to level norm 66179.
 //
-// Run: magma feasibility_hmf.m
+// Run: magma scratch/siegel/feasibility_hmf.m
 
 SetColumns(0);
 K<w> := QuadraticField(5);

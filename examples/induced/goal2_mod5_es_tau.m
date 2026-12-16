@@ -12,7 +12,7 @@ if assigned B then B := StringToInteger(B); else B := 60; end if;
 if assigned MAXN then MAXN := StringToInteger(MAXN); else MAXN := 10103; end if;
 
 label := "2.2.8.1-5000.1-j";
-DIR := "/scratch/home/assaferan/GitHub/HM-genus2/es_eig/";
+DIR := "examples/induced/es_eig/";
 LOGF := "goal2_mod5_es_tau_out.txt";
 PrintFile(LOGF, Sprintf("# raw ES period matrix from 3 components, B=%o maxn=%o", B, MAXN) : Overwrite:=true);
 procedure LOG(s) printf "%o\n", s; PrintFile(LOGF, s); end procedure;

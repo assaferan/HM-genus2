@@ -7,7 +7,7 @@
 //   - bad odd prime ideals (Igusa valuation criterion up to norm 200)
 //   - Frobenius L-polynomial at the first 20 prime ideals of good reduction
 //
-// Run: magma data_qsqrt5_gp11.m
+// Run: magma examples/siegel/data_qsqrt5_gp11.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 load "examples/siegel/survivors_qsqrt5_gp11.m";   // defines k<s5>, survivors_qsqrt5_gp11

@@ -14,7 +14,7 @@
 // and Galois-equivariant, so the multiset {theta_line} is Gal(Qbar/Q)-stable and
 // R(X) in Q[X], degree 400.
 //
-// Run: magma goal2_FA_spike.m
+// Run: magma scratch/induced/goal2_FA_spike.m
 SetColumns(0);
 prec := 80;
 rho  := 3;                       // fixed rational mixing s1,s2 (separates lines)

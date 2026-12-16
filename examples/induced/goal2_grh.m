@@ -14,7 +14,7 @@
 //
 // A-side is fast; the eigenform is needed only at SPLIT primes.
 //
-// Run: magma goal2_grh.m
+// Run: magma examples/induced/goal2_grh.m
 SetColumns(0);
 F<w> := QuadraticField(10); OF := Integers(F);
 QQ := Rationals(); Px<x> := PolynomialRing(QQ);

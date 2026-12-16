@@ -7,7 +7,7 @@
 // eps is a quadratic character of conductor supported in {p2,3,5,11,66179, oo} (broader than
 // before).  If it fits -> identify conductor; if not -> the relation is NOT a quadratic twist.
 //
-// Run: magma refine_serre5.m
+// Run: magma examples/siegel/refine_serre5.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

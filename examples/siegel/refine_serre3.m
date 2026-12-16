@@ -7,7 +7,7 @@
 //   - charpoly(C_P) vs q_P^+ / q_P^-  (the single-eigensystem twist test).
 // This settles whether V genuinely realizes rho_1 (+) rho_2 (up to a quadratic twist).
 //
-// Run: magma refine_serre3.m
+// Run: magma examples/siegel/refine_serre3.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

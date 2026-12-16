@@ -6,7 +6,7 @@
 //   - Deduplicates by Igusa invariants against existing survivors_qsqrt5_gp11.m.
 //   - Appends only genuinely new survivors.
 //
-// Run: magma search_qsqrt5_gp11_ext.m
+// Run: magma examples/siegel/search_qsqrt5_gp11_ext.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 load "examples/siegel/survivors_qsqrt5_gp11.m";   // defines k<s5> and survivors_qsqrt5_gp11

@@ -3,7 +3,7 @@
 // D_2 point = [a1,a2,a3,a4,x5] with x5 a RATIONAL root of g(t)=Pf(S)(a1,a2,a3,a4,t),
 // and Rank(S)=4 (kernel dim 2; non-degenerate, not on D_1).
 //
-// Run: magma prescan_rational_gp11.m
+// Run: magma examples/siegel/prescan_rational_gp11.m
 
 SetColumns(0);
 import "src/GP11.m": IntertwiningMatrix;

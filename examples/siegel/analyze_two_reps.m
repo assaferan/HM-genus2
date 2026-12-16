@@ -11,7 +11,7 @@
 //      A ≡ 0  OR  disc ≡ 0, where disc = A^2 - 4(B-2N).  (t2 = +-t1.)
 //  (2) tabulate surface-trace (= -A) zero-rate and disc-zero-rate.
 //
-// Run: magma analyze_two_reps.m   (needs mod11_frobdata.txt)
+// Run: magma examples/siegel/analyze_two_reps.m   (needs mod11_frobdata.txt)
 
 SetColumns(0);
 load "examples/siegel/mod11_frobdata.txt";

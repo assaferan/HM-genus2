@@ -6,7 +6,7 @@
 //   - Deduplicates by Igusa invariants against existing survivors.m entries.
 //   - Appends only genuinely new survivors to survivors.m.
 //
-// Run: magma search_quadratic_ext.m
+// Run: magma examples/siegel/search_quadratic_ext.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 load "survivors.m";   // defines k<s2> and survivors

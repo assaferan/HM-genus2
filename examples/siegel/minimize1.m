@@ -1,7 +1,7 @@
 // minimize1.m -- reduce Curve A's model over K: remove square content (isomorphism y->a*y),
 // report remaining (squarefree) content and coefficient size, then try coefficient reduction.
 //
-// Run: magma minimize1.m
+// Run: magma examples/siegel/minimize1.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

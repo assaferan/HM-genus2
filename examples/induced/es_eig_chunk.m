@@ -3,7 +3,7 @@
 // base file, CHECKPOINTING its partial every 50 primes so a timeout loses little.
 // A shell driver launches NCHUNK of these; base + partials are merged.
 //
-// Args: MAXN, NCHUNK, IDX (0-indexed).  Run: magma MAXN:=15000 NCHUNK:=8 IDX:=0 es_eig_chunk.m
+// Args: MAXN, NCHUNK, IDX (0-indexed).  Run: magma MAXN:=15000 NCHUNK:=8 IDX:=0 examples/induced/es_eig_chunk.m
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");
 AttachSpec("../EichlerShimuraHMF/src/spec");

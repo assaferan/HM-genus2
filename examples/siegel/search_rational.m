@@ -5,7 +5,7 @@
 // potential good reduction at 5 and geometric End = Z.
 // No "genuinely over K" filter: all points are rational, so all curves are over Q.
 //
-// Run: magma search_rational.m
+// Run: magma examples/siegel/search_rational.m
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/InversionFast.m": x_to_tau_fast;
 import "src/Genus2Curve.m": IgusaInvariantsInK, GeometricEndomorphismDimension;

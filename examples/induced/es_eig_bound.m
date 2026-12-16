@@ -1,5 +1,5 @@
 // es_eig_bound.m -- print "BOUND:<n>" where n is the current contiguous norm bound of the
-// eigenvalue cache (for PROGRESS.md). Run: magma -b es_eig_bound.m
+// eigenvalue cache (for PROGRESS.md). Run: magma -b examples/induced/es_eig_bound.m
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");
 AttachSpec("../EichlerShimuraHMF/src/spec");

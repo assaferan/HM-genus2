@@ -14,7 +14,7 @@
 // Survivors (with recognized Igusa invariants in K) stream to survivors_quadratic_gp11.m
 // for the heavy analysis; run analyze_quadratic_gp11.m.
 //
-// Run: magma search_quadratic_gp11.m
+// Run: magma examples/siegel/search_quadratic_gp11.m
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/GP11.m": IntertwiningMatrix, PencilFromTorsion;
 import "src/InversionGP11.m": InvertGP11Fast;

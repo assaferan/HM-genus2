@@ -2,7 +2,7 @@
 // This fixes the 2-part of the conductor, hence the level of the 2-dim mod-11 rep W.
 // 2 is inert in Q(sqrt(5)), so (2) is a single prime of norm 4.
 //
-// Run: magma determine_cond2.m
+// Run: magma scratch/siegel/determine_cond2.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

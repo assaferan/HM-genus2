@@ -8,7 +8,7 @@
 // (c) find the RATIONAL newform f with a_p(A) = a_P(f) + a_P'(f) mod 7 at all
 // split test primes.
 //
-// Run: magma weilres_qsqrt10.m
+// Run: magma scratch/induced/weilres_qsqrt10.m
 
 SetColumns(0);
 F<w>  := QuadraticField(10);

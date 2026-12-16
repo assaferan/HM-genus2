@@ -5,7 +5,7 @@
 // newforms, reduce each orbit mod lambda|5, and test the induced trace match
 //   a_P(f) + a_P'(f) = a_ell(A) (mod 5)  at split primes.
 //
-// Run: magma rescue_scan.m
+// Run: magma examples/induced/rescue_scan.m
 SetColumns(0);
 load "examples/induced/goal1_data.m";
 QQ := Rationals(); Px<x> := PolynomialRing(QQ);

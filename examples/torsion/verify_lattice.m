@@ -11,9 +11,9 @@
 // kernel_torsion.m / grh_kernel.m, so this script also guards the arithmetic those rely on: were
 // some denominator divisible by l, both the certificates AND the lifting argument would break.
 //
-// Usage:  magma verify_lattice.m              (default curves; seconds)
-//         magma idx:=7 verify_lattice.m       (a single curve)
-//         magma idx:=7 PBOUND:=60 verify_lattice.m
+// Usage:  magma examples/torsion/verify_lattice.m              (default curves; seconds)
+//         magma idx:=7 examples/torsion/verify_lattice.m       (a single curve)
+//         magma idx:=7 PBOUND:=60 examples/torsion/verify_lattice.m
 //
 // Sentinel on success: "LATTICE: ALL PASS"
 SetColumns(0);

@@ -11,7 +11,7 @@
 // so f lies in  cap_p ker(T_p - a_p I)  mod 11.  Trace values are weight-
 // independent; we use the unambiguous INERT good primes.
 //
-// Run: magma hmf_matching3.m
+// Run: magma scratch/siegel/hmf_matching3.m
 
 K<s5> := QuadraticField(5);
 OK    := Integers(K);

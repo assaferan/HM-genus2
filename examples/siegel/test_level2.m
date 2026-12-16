@@ -3,7 +3,7 @@
 //   V+ = cap_P ker(T_P^2 - tTr T_P + tNm)  (a_P mod 11 a root of q+ = tr rho_i)
 // dim V+ > 0 => rho_i modular by a weight-2 form at this level.
 //
-// Run: magma test_level2.m
+// Run: magma examples/siegel/test_level2.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

@@ -13,7 +13,7 @@
 // Since cond(rho_0) away from 11 is unknown (it divides 2^a * 66179^b, the odd
 // part of cond(A) being supported only at 66179), we test several levels.
 //
-// Run: magma hmf_matching2.m
+// Run: magma scratch/siegel/hmf_matching2.m
 
 K<s5> := QuadraticField(5);
 OK    := Integers(K);

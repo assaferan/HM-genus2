@@ -9,7 +9,7 @@
 // dim V > 0  <=>  rho_1/rho_2 ARE modular at this level  =>  evidence for Serre over Q(sqrt5).
 // (targetTr,targetNm) from mod11_trnm.txt.
 //
-// Run: magma match_hmf_mod11.m
+// Run: magma scratch/siegel/match_hmf_mod11.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

@@ -1,7 +1,7 @@
 // cond2_v2.m -- conductor of Curve A at p2|2, using a MONOGENIC field (K.1 generates O_K)
 // so RegularModel is available. Also try to reduce the (huge) model first.
 //
-// Run: magma cond2_v2.m
+// Run: magma examples/siegel/cond2_v2.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

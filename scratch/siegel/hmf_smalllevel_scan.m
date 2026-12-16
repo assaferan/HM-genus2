@@ -8,7 +8,7 @@
 // { a_P mod 11 : P | p } from W must be contained in the form's { a_P mod 11 : P | p }.
 // Tolerant of a global sign flip (Frobenius-trace convention).
 //
-// Run: magma hmf_smalllevel_scan.m
+// Run: magma scratch/siegel/hmf_smalllevel_scan.m
 
 K<w> := QuadraticField(5);
 OK := Integers(K);

@@ -17,7 +17,7 @@
 //
 // Output: table (N(p), p, a_p mod 11, factor type) and a_p list to mod11_apdata.txt.
 //
-// Run: magma mod11_rep.m
+// Run: magma examples/siegel/mod11_rep.m
 
 SetColumns(0);   // disable line-wrapping so PrintFile output stays Magma-loadable
 AttachSpec("../CHIMP/CHIMP.spec");

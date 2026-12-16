@@ -2,7 +2,7 @@
 // Decompose S_2(Pbad) into newform orbits; for each, reduce its Hecke eigenvalues mod a prime
 // above 11 and test whether a_P is a root of the chi-twisted fingerprint y^2 - chi(P)Tr y + Nm.
 //
-// Run: magma identify_g.m
+// Run: magma examples/siegel/identify_g.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

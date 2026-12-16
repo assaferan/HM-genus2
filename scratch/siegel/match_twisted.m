@@ -2,7 +2,7 @@
 // 499,13711,88301,231481,huge). Fingerprint of rho^prim = chi_g-twist of trnm: tTr -> chi_g(P)*tTr.
 // Search untwisted V+ at Pbad*(2)^{0,1,2}.
 //
-// Run: magma match_twisted.m
+// Run: magma scratch/siegel/match_twisted.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

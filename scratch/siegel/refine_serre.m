@@ -10,7 +10,7 @@
 //  (3) LEVEL EXPONENT: confirm dim V = 0 at level Pbad (no 2-part) and = 2 at Pbad*(2),
 //      so the 2-part of the conductor is exactly p2^1.
 //
-// Run: magma refine_serre.m
+// Run: magma scratch/siegel/refine_serre.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

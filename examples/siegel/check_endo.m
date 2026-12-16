@@ -2,7 +2,7 @@
 // The mod-11 Frobenius factors only as [1,1,2] or [1,1,1,1] (never [2,2]/[4]/[1,3]),
 // which would be explained by real multiplication with 11 split. Decide RM vs End=Z.
 //
-// Run: magma check_endo.m
+// Run: magma examples/siegel/check_endo.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

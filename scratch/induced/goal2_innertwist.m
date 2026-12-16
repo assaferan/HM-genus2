@@ -6,7 +6,7 @@
 // block: B_f ~ B_0^{|Gamma|} with dim B_0 = [E_0:Q].  If [E_0:Q] is small, the
 // unconditional torsion-field comparison (F_f side) becomes tractable.
 //
-// Run: magma goal2_innertwist.m
+// Run: magma scratch/induced/goal2_innertwist.m
 SetColumns(0);
 F<w> := QuadraticField(10); OF := Integers(F);
 LOGF := "scratch/induced/goal2_innertwist_out.txt";

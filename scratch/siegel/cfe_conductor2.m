@@ -1,7 +1,7 @@
 // cfe_conductor2.m -- determine c = conductor exponent of A_true at 2 via the functional equation.
 // Precompute A_true's Euler factors up to the cutoff, then search c in N = 5^4*66179*4^c.
 //
-// Run: magma cfe_conductor2.m   (background; ~minutes for the precompute)
+// Run: magma scratch/siegel/cfe_conductor2.m   (background; ~minutes for the precompute)
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

@@ -9,7 +9,7 @@
 // collapse survivor to 0.  Sweeps the 2-part exponent e; first e with (true>0 and
 // control=0) is the match (mod-l level-lowering minimal level).
 //
-// Usage:  magma idx:=3 kernel_torsion.m        (one curve, 1-based index into torsion_data)
+// Usage:  magma idx:=3 examples/torsion/kernel_torsion.m        (one curve, 1-based index into torsion_data)
 // Optional: NCOND:=... (default 14 good primes), PBOUND:=... (default 120).
 
 SetColumns(0);

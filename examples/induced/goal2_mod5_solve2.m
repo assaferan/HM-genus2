@@ -7,7 +7,7 @@
 //
 // Args: BUDGET (combo cap for the FULL pool), SLACK (allowed bad primes, default 2),
 //       LOO ("1" to also run leave-one-out, default "1").
-// Run: magma BUDGET:=20000000 SLACK:=2 LOO:=1 goal2_mod5_solve2.m
+// Run: magma BUDGET:=20000000 SLACK:=2 LOO:=1 examples/induced/goal2_mod5_solve2.m
 SetColumns(0);
 if assigned BUDGET then BUDGET := StringToInteger(BUDGET); else BUDGET := 20000000; end if;
 if assigned SLACK then SLACK := StringToInteger(SLACK); else SLACK := 2; end if;

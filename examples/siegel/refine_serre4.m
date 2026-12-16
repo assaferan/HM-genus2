@@ -9,7 +9,7 @@
 // Then for each 1-dim eigenform in Vtw we list a_P and its sign eps(P) over MANY primes, count
 // FAILs (a_P not a +-root), and test whether the signs form a quadratic ray-class character.
 //
-// Run: magma refine_serre4.m
+// Run: magma examples/siegel/refine_serre4.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

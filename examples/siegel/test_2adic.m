@@ -2,7 +2,7 @@
 // i.e. rho_i unramified at Pbad (A has mult. reduction there; unramified iff Tate param is
 // an 11th power). Weight (2,2), untwisted V+ and twist-robust Vtw. Cheap (small norms).
 //
-// Run: magma test_2adic.m
+// Run: magma examples/siegel/test_2adic.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

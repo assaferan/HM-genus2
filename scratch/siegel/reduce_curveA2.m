@@ -4,7 +4,7 @@
 // 2. Inspect the Mestre conic directly and search for its smallest-height K-point.
 // 3. Iterate the Mobius reduction (apply step 3 of reduce_curveA.m to its own output).
 //
-// Run: magma reduce_curveA2.m
+// Run: magma scratch/siegel/reduce_curveA2.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

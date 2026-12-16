@@ -7,7 +7,7 @@
 // at every prime P, and the matching space is V = intersection_P of that sum.
 // dim V > 0  =>  rho_i (up to quadratic twist) is modular  =>  Serre evidence.
 //
-// Run: magma match_hmf_twist.m
+// Run: magma examples/siegel/match_hmf_twist.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

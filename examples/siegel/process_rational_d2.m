@@ -2,7 +2,7 @@
 // pipeline to get a genus-2 curve over Q, then filter: field of moduli Q, good reduction
 // at 11, End=Z, and compute the conductor (over Q, Magma's Conductor works directly).
 //
-// Run: magma process_rational_d2.m   (needs rational_d2_points.txt from prescan)
+// Run: magma examples/siegel/process_rational_d2.m   (needs rational_d2_points.txt from prescan)
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

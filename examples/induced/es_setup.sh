@@ -4,7 +4,7 @@
 # Requires ../CHIMP to already be checked out (same as the rest of this project).
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
-GH="$(dirname "$HERE")"          # parent dir holding CHIMP / EichlerShimuraHMF as siblings
+GH="$(cd "$HERE/../../.." && pwd)"   # parent of the repo, holding CHIMP / EichlerShimuraHMF as siblings
 cd "$GH"
 
 if [ ! -d CHIMP ]; then

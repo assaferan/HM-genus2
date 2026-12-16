@@ -2,7 +2,7 @@
 // F=Q(sqrt2) up to norm MAXN, and write them in EichlerShimuraHMF's eigenvalue-file format
 // (<dir>/<label>.txt), so ComputePossibleModuliPoints can build the twisted L-functions.
 //
-// Args: MAXN (norm bound, default 20000).  Run: magma MAXN:=20000 es_eigenvalues.m
+// Args: MAXN (norm bound, default 20000).  Run: magma MAXN:=20000 examples/induced/es_eigenvalues.m
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");
 AttachSpec("../EichlerShimuraHMF/src/spec");
@@ -10,7 +10,7 @@ if assigned MAXN then MAXN := StringToInteger(MAXN); else MAXN := 20000; end if;
 
 label := "2.2.8.1-5000.1-j";
 DIR := "examples/induced/es_eig/";
-System("mkdir -p es_eig");
+System("mkdir -p examples/induced/es_eig");
 
 LOGF := "es_eigenvalues_out.txt";
 PrintFile(LOGF, Sprintf("# eigenvalues for %o up to norm %o", label, MAXN) : Overwrite := true);

@@ -12,7 +12,7 @@
 // used the conflated single trace). If a small (2-power) level matches, rho_i is unramified
 // at 66179 (level-lowering) and the heavy level-66179 computation is avoided.
 //
-// Run: magma hmf_match.m
+// Run: magma examples/siegel/hmf_match.m
 
 SetColumns(0);
 load "examples/siegel/mod11_frobdata.txt";

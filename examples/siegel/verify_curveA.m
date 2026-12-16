@@ -8,7 +8,7 @@
 //              both p|11 have conductor exponent 0.
 //   5. Spot-check a few Frobenius L-polynomials against data_qsqrt5_gp11.txt.
 //
-// Run: magma verify_curveA.m
+// Run: magma examples/siegel/verify_curveA.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

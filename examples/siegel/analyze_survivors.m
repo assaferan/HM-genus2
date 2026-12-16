@@ -5,7 +5,7 @@
 // potential good reduction), and reports the conductor exponents at odd primes and the
 // factored Frobenius polynomial at 5.
 //
-// Run:  magma analyze_survivors.m
+// Run:  magma examples/siegel/analyze_survivors.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

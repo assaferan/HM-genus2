@@ -5,7 +5,7 @@
 // Also builds M_l for each and reports |M_l|, appending the small ones to mcache.m.
 //
 // Args: LO, HI (prime range, default 200..460).
-// Run: magma LO:=200 HI:=460 goal2_mod5_extend.m
+// Run: magma LO:=200 HI:=460 examples/induced/goal2_mod5_extend.m
 SetColumns(0);
 if assigned LO then LO := StringToInteger(LO); else LO := 200; end if;
 if assigned HI then HI := StringToInteger(HI); else HI := 460; end if;
@@ -61,7 +61,7 @@ function MatchEFfast(l, s, n)
     return M;
 end function;
 
-CACHE := "scratch/induced/mcache_ext.m";
+CACHE := "examples/induced/mcache_ext.m";
 PrintFile(CACHE, "// extra cached M_l (small |M|, large l)" : Overwrite := true);
 PrintFile(CACHE, "Mext := AssociativeArray();");
 

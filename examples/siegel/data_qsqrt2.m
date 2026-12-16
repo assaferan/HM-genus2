@@ -8,7 +8,7 @@
 //   - Frobenius L-polynomial at the first 20 prime ideals of good reduction
 //   - Frobenius at the prime above 5 (5 is inert in K, N(p5) = 25)
 //
-// Run: magma data_qsqrt2.m
+// Run: magma examples/siegel/data_qsqrt2.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 load "survivors.m";   // defines k<s2> := QuadraticField(2); survivors := [* ... *]

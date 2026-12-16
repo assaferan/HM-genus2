@@ -12,7 +12,7 @@
 // If it existed, chi(P) = tau(a_P)/a_P would be a root of unity at every good P.
 // We test this directly on the eigenvalues, and separately rule out CM.
 //
-// Run: magma geom_endo_Bf.m
+// Run: magma examples/induced/geom_endo_Bf.m
 SetColumns(0);
 F<w> := QuadraticField(2); OF := Integers(F);
 LOGF := "geom_endo_Bf_out.txt";

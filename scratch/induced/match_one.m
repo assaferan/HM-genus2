@@ -1,5 +1,5 @@
 // match_one.m -- single (entry, weight) matcher, for the time-capped orchestrator.
-// Params (Magma command line):  idx, k1, k2   e.g.  magma -b idx:=31 k1:=2 k2:=6 match_one.m
+// Params (Magma command line):  idx, k1, k2   e.g.  magma -b idx:=31 k1:=2 k2:=6 scratch/induced/match_one.m
 // Tests match at the small prime-to-5 Serre level, weight [k1,k2], trivial
 // nebentypus, normalization t_P = Norm(P)^d * a_P(f) (d in {0,1,2}).
 // Prints exactly one of:  "MATCH orbit <o> deg <D> resF_<q> d=<d>"  or  "NOMATCH".

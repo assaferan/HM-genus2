@@ -6,7 +6,7 @@
 // Each theta_line is checkpointed (integer mantissa + base-10 exponent, exact) as it
 // is computed; a restart reloads the checkpoint and resumes from the first missing line.
 //
-// Run: magma prc:=1200 goal2_FA_recognize.m
+// Run: magma prc:=1200 scratch/induced/goal2_FA_recognize.m
 SetColumns(0);
 prec := StringToInteger(prc);
 rho  := 3;

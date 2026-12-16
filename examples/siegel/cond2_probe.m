@@ -1,7 +1,7 @@
 // cond2_probe.m -- attempt to compute the conductor of Curve A at the inert prime p2 | 2.
 // Tries several Magma routes (they are known to be fragile at p=2 over number fields).
 //
-// Run: magma cond2_probe.m
+// Run: magma examples/siegel/cond2_probe.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

@@ -5,7 +5,7 @@
 // newform orbits, and find the orbit that reduces mod 11 (via some prime above 11 in its Hecke
 // field) to our measured signature. Then report: Hecke field, CM, and small a_P.
 //
-// Run: magma identify_f.m
+// Run: magma scratch/siegel/identify_f.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

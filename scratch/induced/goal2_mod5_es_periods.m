@@ -5,7 +5,7 @@
 // (try) recognize Igusa invariants in Q(sqrt2).  B_f is dim 2 => no Schottky needed.
 //
 // Args: B (char bound, default 15), MAXN (eigenvalue norm bound; default false=auto),
-//       CORES (default 8).  Run: magma B:=15 MAXN:=2999 CORES:=8 goal2_mod5_es_periods.m
+//       CORES (default 8).  Run: magma B:=15 MAXN:=2999 CORES:=8 scratch/induced/goal2_mod5_es_periods.m
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");
 AttachSpec("../EichlerShimuraHMF/src/spec");

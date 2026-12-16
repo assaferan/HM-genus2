@@ -3,7 +3,7 @@
 // orbit's eigenvalues mod every prime lambda | 7 of its Hecke field and test
 //   a_p(A) = a_Pa(f) + a_Pb(f)   in the residue field, at split primes p.
 //
-// Run: magma weilres_qsqrt10_b.m
+// Run: magma scratch/induced/weilres_qsqrt10_b.m
 
 SetColumns(0);
 F<w>  := QuadraticField(10);

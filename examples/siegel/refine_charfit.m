@@ -1,6 +1,6 @@
 // refine_charfit.m -- read saved sign data, test if eps is a quadratic Hecke character.
 // Reads refine_serre5_signs.txt (lines: "N p rid  a=.. tTr=.. tNm=..  eps=+/-/0").
-// Run: magma refine_charfit.m
+// Run: magma examples/siegel/refine_charfit.m
 
 SetColumns(0);
 K<w> := QuadraticField(5); OK := Integers(K);

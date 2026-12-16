@@ -1,8 +1,8 @@
 // emit_cutters.m -- generator: emit the Magma Hecke data (Hecke field + cutters) for one
 // matched form, in a form that loads back into Magma. Reusable for any curve in the dataset.
 //
-//   magma lab:="14303.1" e:=0 emit_cutters.m         // prints the block to stdout
-//   magma lab:="881.1"   e:=3 out:="examples/torsion/hecke_cutters.m" emit_cutters.m   // appends to a file
+//   magma lab:="14303.1" e:=0 examples/torsion/emit_cutters.m         // prints the block to stdout
+//   magma lab:="881.1"   e:=3 out:="examples/torsion/hecke_cutters.m" examples/torsion/emit_cutters.m   // appends to a file
 //
 // `lab` = a label in torsion_data.m; `e` = the 2-part exponent found by the sweep (level =
 // prime-to-2 conductor * p2^e). Optional `out` appends the block to that file; else stdout.

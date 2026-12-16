@@ -3,7 +3,7 @@
 // (chi_g*chi_d)-twist of mod11_trnm) via untwisted V+ at levels Pbad*(2)^{0,1,2}. Hecke ops
 // computed once per level; the chi_d sweep is cheap (sign flips + incremental kernel intersect).
 //
-// Run: magma twist_sweep.m
+// Run: magma examples/siegel/twist_sweep.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

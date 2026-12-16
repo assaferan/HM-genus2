@@ -4,7 +4,7 @@
 // This avoids the ×625 blow-up of the weight-[2,2] approach, so ALL 70 mod-5
 // entries (incl. the former 50 "SKIP-BIG") are feasible.
 //
-// Resume-aware; incremental.  Run: magma goal1_sweep_w24.m
+// Resume-aware; incremental.  Run: magma examples/induced/goal1_sweep_w24.m
 SetColumns(0);
 load "examples/induced/goal1_data.m";
 QQ := Rationals(); Px<x> := PolynomialRing(QQ);

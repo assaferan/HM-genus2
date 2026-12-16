@@ -4,7 +4,7 @@
 // matched against the two sigma-traces of A at split primes.  (Fixes the first
 // scan, which compared raw a_P(f); Ariel's [2,4] match uses d=1.)
 //
-// Run: magma rescue_scan2.m
+// Run: magma examples/induced/rescue_scan2.m
 SetColumns(0);
 load "examples/induced/goal1_data.m";
 QQ := Rationals(); Px<x> := PolynomialRing(QQ);

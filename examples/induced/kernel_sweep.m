@@ -7,7 +7,7 @@
 // to intersect kernels for a WRONG fingerprint (all c_l shifted by 1).  A real
 // match => true survivor nonzero AND control survivor 0.
 //
-// Run: magma kernel_sweep.m
+// Run: magma examples/induced/kernel_sweep.m
 SetColumns(0);
 load "examples/induced/goal1_data.m";
 QQ := Rationals(); Px<x> := PolynomialRing(QQ);

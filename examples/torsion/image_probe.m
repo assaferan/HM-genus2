@@ -12,8 +12,8 @@
 //
 // We use the fingerprint we already trust: tr sigma(Frob_P) = -#C(F_P) (mod l)  (§1).
 //
-// Usage:  magma image_probe.m              (all 39 curves)
-//         magma idx:=3 BOUND:=2000 image_probe.m
+// Usage:  magma examples/torsion/image_probe.m              (all 39 curves)
+//         magma idx:=3 BOUND:=2000 examples/torsion/image_probe.m
 //
 // Sentinel: "IMAGE PROBE: DONE"
 SetColumns(0);

@@ -3,7 +3,7 @@
 // Greedy search over GL2 generators (scale by pi, invert, translate) minimizing v_P(content),
 // which for a curve with good reduction at P should reach 0.
 //
-// Run: magma minimize_prime.m
+// Run: magma scratch/siegel/minimize_prime.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

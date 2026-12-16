@@ -5,7 +5,7 @@
 //   Cmin  --HasOddDegreeModel--> f5              (degree 5, h~28.9)
 // and prints actual coefficient sizes so we can judge practicality.
 //
-// Run: magma reduce_curveA5.m
+// Run: magma scratch/siegel/reduce_curveA5.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

@@ -2,7 +2,7 @@
 // t_1(P) = chi(P)*a_P(g), t_2(P) = Tr_P - t_1(P). Then search rho_2 (x) (chi_g*chi_d) at level
 // Pbad*(2)^2 via ker(T_P - chi_g(P)chi_d(P)*t_2(P)) over the 8 two-ramified twists chi_d.
 //
-// Run: magma ro2_search.m
+// Run: magma examples/siegel/ro2_search.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

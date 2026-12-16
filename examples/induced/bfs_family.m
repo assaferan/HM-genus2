@@ -6,7 +6,7 @@
 // Validate the transcription against the paper's sample C_{1,2,-1}, whose
 // Jacobian (Thm 1.4) is y^2 = 8x^5 - 3x^4 - 2x^3 - 7x^2 + 4x + 20.
 //
-// Run: magma bfs_family.m
+// Run: magma examples/induced/bfs_family.m
 SetColumns(0);
 
 // Q(X,Y,Z) = X^2 + X(Y-Z) + (Y-Z)^2 - 3XZ   (eq (7))

@@ -5,7 +5,7 @@
 // in the CRT (the true point passes all with good reduction).
 //
 // Uses cached match-sets from mcache.m (built by goal2_mod5_mbuild.m).
-// Optional arg: BUDGET (combo cap).  Run: magma BUDGET:=20000000 goal2_mod5_solve.m
+// Optional arg: BUDGET (combo cap).  Run: magma BUDGET:=20000000 examples/induced/goal2_mod5_solve.m
 SetColumns(0);
 if assigned BUDGET then BUDGET := StringToInteger(BUDGET); else BUDGET := 20000000; end if;
 

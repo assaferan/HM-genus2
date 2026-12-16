@@ -5,7 +5,7 @@
 // Vtw = cap_P ker[(T^2 - tTr T + tNm)(T^2 + tTr T + tNm)] (allow quadratic twist).
 // dim V+ > 0  =>  candidate genuine match at this weight.
 //
-// Run: magma test_weights.m
+// Run: magma scratch/siegel/test_weights.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

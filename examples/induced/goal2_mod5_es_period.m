@@ -6,7 +6,7 @@
 // Then assemble Omegas and reconstruct the small period matrix tau in H_2.
 //
 // Args: B (char search bound, default 60), MAXN (eigenvalue norm bound, default 10103).
-// Run: magma B:=60 MAXN:=10103 goal2_mod5_es_period.m
+// Run: magma B:=60 MAXN:=10103 examples/induced/goal2_mod5_es_period.m
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");
 AttachSpec("../EichlerShimuraHMF/src/spec");
@@ -15,7 +15,7 @@ if assigned B then B := StringToInteger(B); else B := 60; end if;
 if assigned MAXN then MAXN := StringToInteger(MAXN); else MAXN := 10103; end if;
 
 label := "2.2.8.1-5000.1-j";
-DIR := "/scratch/home/assaferan/GitHub/HM-genus2/es_eig/";
+DIR := "examples/induced/es_eig/";
 LOGF := "goal2_mod5_es_period_out.txt";
 PrintFile(LOGF, Sprintf("# ES period matrix, B=%o maxn=%o", B, MAXN) : Overwrite:=true);
 procedure LOG(s) printf "%o\n", s; PrintFile(LOGF, s); end procedure;

@@ -10,7 +10,7 @@
 // invariants saved here (no second period computation).
 //
 // Survivors stream to survivors.m (loadable: k and a list <x, Igusa invariants, height>)
-// and a human log to search_results.txt.  Run:  magma search_quadratic.m
+// and a human log to search_results.txt.  Run:  magma examples/siegel/search_quadratic.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/InversionFast.m": x_to_tau_fast;

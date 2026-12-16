@@ -8,7 +8,7 @@
 // where (targetTr, targetNm) = (-A, B-2N(P)) is the fingerprint in mod11_trnm.txt.
 // Finding such an f IS evidence for Serre's conjecture over Q(sqrt5) (which is open there).
 //
-// Run: magma build_match_hmf.m
+// Run: magma scratch/siegel/build_match_hmf.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

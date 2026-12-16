@@ -6,7 +6,7 @@
 // above l.  For a candidate C_{a,b,c}/Q(sqrt2) we reduce mod each prime (both
 // roots of 2 mod l) and require trace l+1-#C(F_l) = s_l for BOTH roots.
 //
-// Run: magma goal2_mod5_search.m
+// Run: magma examples/induced/goal2_mod5_search.m
 SetColumns(0);
 
 // ---- build the family sextic symbolically over Q[a,b,c] ----

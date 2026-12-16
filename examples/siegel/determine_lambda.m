@@ -8,7 +8,7 @@
 // We find lambda as a hom RayClassGroup -> F_11^* consistent with all clean pairs, then
 // at each totally-split prime remove the lambda-pair from the 4 roots to read off W.
 //
-// Run: magma determine_lambda.m   (needs mod11_frobdata.txt from mod11_rep.m)
+// Run: magma examples/siegel/determine_lambda.m   (needs mod11_frobdata.txt from examples/siegel/mod11_rep.m)
 
 SetColumns(0);   // keep PrintFile output Magma-loadable
 load "examples/siegel/mod11_frobdata.txt";   // frobdata := [ <Np, p, rid, [c0..c4]>, ... ]

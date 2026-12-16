@@ -5,7 +5,7 @@
 // recognizes the genus-2 curve.
 //
 // Args: B (char bound, default 8), MAXN (eigenvalue norm bound), PREC (unused hint).
-// Run: magma B:=8 MAXN:=10103 goal2_mod5_es_inproc.m
+// Run: magma B:=8 MAXN:=10103 scratch/induced/goal2_mod5_es_inproc.m
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");
 AttachSpec("../EichlerShimuraHMF/src/spec");

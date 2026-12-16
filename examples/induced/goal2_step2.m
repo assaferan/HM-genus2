@@ -7,7 +7,7 @@
 //     a_(l)(f) mod lambda.  (Unambiguous single-valued test; the strong one.)
 // det on both sides = Norm(P) mod 7 (weight 2), automatic.
 //
-// Run: magma goal2_step2.m
+// Run: magma examples/induced/goal2_step2.m
 
 SetColumns(0);
 F<w> := QuadraticField(10); OF := Integers(F);

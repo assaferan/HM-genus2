@@ -7,7 +7,7 @@
 // These small IC are WPS-equivalent (same isomorphism class).
 // HyperellipticCurveFromIgusaClebsch on small IC gives a much smaller model.
 //
-// Run: magma find_small_model.m
+// Run: magma examples/siegel/find_small_model.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

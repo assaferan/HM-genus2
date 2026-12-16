@@ -5,7 +5,7 @@
 //
 // Direct analogue of analyze_survivors.m for the (1,5) case.
 //
-// Run: magma analyze_quadratic_gp11.m
+// Run: magma examples/siegel/analyze_quadratic_gp11.m
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;
 import "src/Reduction.m": MinimalTwist, ConductorExponentAt, PrimesAbove;

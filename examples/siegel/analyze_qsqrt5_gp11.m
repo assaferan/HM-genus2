@@ -6,7 +6,7 @@
 // Note: 11 SPLITS in Q(sqrt(5)), so there are two primes above 11; we report Frobenius
 // at the first one. Both should have a root in F_11 (rational 11-isogeny).
 //
-// Run: magma analyze_qsqrt5_gp11.m
+// Run: magma examples/siegel/analyze_qsqrt5_gp11.m
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;
 import "src/Reduction.m": MinimalTwist, ConductorExponentAt, PrimesAbove;

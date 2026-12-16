@@ -4,7 +4,7 @@
 // We compute factor types, test the "never both 2-dim pieces irreducible" condition, and
 // run a careful search for a global character lambda (the 11-isogeny line) of order | 10.
 //
-// Run: magma refine_structure.m
+// Run: magma scratch/siegel/refine_structure.m
 
 SetColumns(0);
 K<w> := QuadraticField(5); OK := Integers(K);

@@ -4,7 +4,7 @@
 // We then apply the full Mobius search (all generators over a wide O_K set)
 // to find the smallest-height degree-5 model.
 //
-// Run: magma reduce_curveA4.m
+// Run: magma scratch/siegel/reduce_curveA4.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

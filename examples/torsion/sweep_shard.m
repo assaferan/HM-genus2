@@ -1,5 +1,5 @@
 // Sharded sweep: process a SINGLE curve (index `idx`, 1-based) from torsion_data.
-// Usage:  magma idx:=7 sweep_shard.m
+// Usage:  magma idx:=7 examples/torsion/sweep_shard.m
 // Writes  sweep_<idx>.out  and  hecke_cutters_<idx>.m  (loadable, same format as sweep.m).
 // Identical matching logic to sweep.m; only the outer loop is replaced by one indexed curve.
 SetColumns(0);

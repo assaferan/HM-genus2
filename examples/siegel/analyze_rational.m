@@ -3,7 +3,7 @@
 // invariants, then for each distinct curve: builds the curve over Q, applies the
 // minimal twist, reports the true conductor, and prints the Frobenius polynomial at 5.
 //
-// Run:  magma analyze_rational.m
+// Run:  magma examples/siegel/analyze_rational.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

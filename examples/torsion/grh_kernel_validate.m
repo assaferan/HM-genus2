@@ -9,7 +9,7 @@
 // Q up to BOUND.  If they agree, the survivor route is trustworthy where no char-0 form exists.
 //
 // Success sentinel:  GRH-KERNEL VALIDATE: PASS
-// Run: magma grh_kernel_validate.m           (optional BOUND:=1000 to go faster)
+// Run: magma examples/torsion/grh_kernel_validate.m           (optional BOUND:=1000 to go faster)
 SetColumns(0);
 if not assigned BOUND then BOUND := 3000; end if;
 BOUND := StringToInteger(Sprintf("%o", BOUND));

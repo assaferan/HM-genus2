@@ -8,7 +8,7 @@
 //   Norm_{K_f/Q}( 1 - a_P T + Norm(P) T^2 )   (RM => the two Q-conjugate factors).
 // This is the exact Frobenius fingerprint any genus-2 model of B_f must reproduce.
 //
-// Run: magma goal2_mod5_Bf.m
+// Run: magma examples/induced/goal2_mod5_Bf.m
 SetColumns(0);
 d := 2; F<w> := QuadraticField(d); OF := Integers(F);
 QQ := Rationals(); Px<x> := PolynomialRing(QQ);

@@ -4,7 +4,7 @@
 //                     (plus repeats). NEVER an irreducible quartic [4] or [1,3].
 //   irreducible 4d (big image, ~Sp4) => [4] and [1,3] appear at a positive fraction.
 //
-// Run: magma factor_types.m
+// Run: magma examples/siegel/factor_types.m
 
 SetColumns(0);
 load "examples/siegel/mod11_frobdata.txt";

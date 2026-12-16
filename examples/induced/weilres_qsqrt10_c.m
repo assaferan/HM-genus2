@@ -6,7 +6,7 @@
 //   inert p = (p):    L_p(Ind)(T) = 1 - a_(p) T^2 + p^2 T^4     [N(p)=p^2]
 //   compare to A: LPolynomial(C mod p) reduced into F_49.
 //
-// Run: magma weilres_qsqrt10_c.m
+// Run: magma examples/induced/weilres_qsqrt10_c.m
 
 SetColumns(0);
 F<w>  := QuadraticField(10);

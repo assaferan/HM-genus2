@@ -10,7 +10,7 @@
 //      (alpha,beta) in K by algebraizing the numerical values.
 //   5. Apply, iterate until the height stabilises.
 //
-// Run: magma reduce_curveA3.m
+// Run: magma scratch/siegel/reduce_curveA3.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;

@@ -13,7 +13,7 @@
 //   tr sigma(Frob_P) = a_P(A) - 1 - N(P) = -#C(F_P)   (mod 13)
 //   tr rho_f(Frob_P) = a_P(f) mod lambda  (in F_13)
 //
-// Run: magma grh_881.m
+// Run: magma examples/torsion/grh_881.m
 SetColumns(0);
 K<a> := QuadraticField(2); OK := Integers(K); R<x> := PolynomialRing(K);
 l := 13; Fl := GF(l); RT := PolynomialRing(Fl);

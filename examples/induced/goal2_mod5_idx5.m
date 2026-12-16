@@ -21,7 +21,7 @@
 // good prime 7 of idx 33 -- so the level carries the P5^2 factor.  The Brauer-
 // Nesbitt + conductor-based effective bound argument is otherwise identical.
 //
-// Run: magma goal2_mod5_idx5.m
+// Run: magma examples/induced/goal2_mod5_idx5.m
 SetColumns(0);
 d := 2; p := 5; serreN := 8;
 F<w> := QuadraticField(d); OF := Integers(F);

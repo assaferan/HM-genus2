@@ -2,7 +2,7 @@
 // t_2 from g (rho_1 = g (x) chi); match rho_2 (x) (chi_g*chi_d) via ker(T_P - chi_g chi_d t_2).
 // Memory-efficient: store ~5 Hecke ops; restrict to the (small) surviving subspace after prime 1.
 //
-// Run: magma ro2_search3.m   (long, background)
+// Run: magma examples/siegel/ro2_search3.m   (long, background)
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

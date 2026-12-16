@@ -5,7 +5,7 @@
 // Also reports the modulus/height-reach needed as a function of the control's height.
 //
 // Args: E, F (numerator forms as strings), e.g. E:="7/3" F:="-5/2".  Default (3,-2).
-// Run: magma E:="7/3" F:="-5/2" goal2_mod5_control.m
+// Run: magma E:="7/3" F:="-5/2" examples/induced/goal2_mod5_control.m
 SetColumns(0);
 QQ := Rationals();
 if assigned Es then e0 := eval("QQ!(" cat Es cat ")"); else e0 := QQ!3; end if;

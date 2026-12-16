@@ -4,7 +4,7 @@
 // If chi_g(P) matches the recorded sign eps(P), then f IS the modular form for rho_i (twisted),
 // and A is a wrong-twist model: the true level is Pbad*(2)^a (no extra primes).
 //
-// Run: magma verify_twist.m
+// Run: magma scratch/siegel/verify_twist.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

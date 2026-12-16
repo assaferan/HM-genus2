@@ -1,7 +1,7 @@
 // hmf_wt12.m -- single (weight, level-prime) test for rho_0 vs non-parallel
 // weight Hilbert forms over K = Q(sqrt(5)), level 66179.
 //
-// Invoke:  magma w1:=2 w2:=12 pidx:=1 hmf_wt12.m
+// Invoke:  magma w1:=2 w2:=12 pidx:=1 scratch/siegel/hmf_wt12.m
 //
 // Filter: cap_p ker(T_p - a_p I) mod 11 over the residue field, INERT good
 // primes, via INCREMENTAL subspace restriction (cheap after the first prime).

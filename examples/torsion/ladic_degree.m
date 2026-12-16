@@ -17,8 +17,8 @@
 // (For dim G = 1, lambda is unramified of residue degree 1, no congruence, and a_P in Z_l; then an l-adic min-poly
 // recognition is attempted, but only at small dim -- that branch is O(dim^3) and does NOT scale.)
 //
-// Usage:  magma idx:=3 ladic_degree.m
-//         magma idx:=1 EEXP:=3 ladic_degree.m        (NCOND:=6, RECOG_MAXDIM:=2000, PREC:=400)
+// Usage:  magma idx:=3 examples/torsion/ladic_degree.m
+//         magma idx:=1 EEXP:=3 examples/torsion/ladic_degree.m        (NCOND:=6, RECOG_MAXDIM:=2000, PREC:=400)
 SetColumns(0);
 load "examples/torsion/torsion_data.m";
 idx := StringToInteger(Sprintf("%o", idx));

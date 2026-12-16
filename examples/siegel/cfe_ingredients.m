@@ -1,7 +1,7 @@
 // cfe_ingredients.m -- verify the CFE ingredients for A_true = A_recon (x) chi_g (twisted model,
 // good at 499 etc.): (1) is A_true good at 499,13711,88301,231481? (2) the 66179 mult factor.
 //
-// Run: magma cfe_ingredients.m
+// Run: magma examples/siegel/cfe_ingredients.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

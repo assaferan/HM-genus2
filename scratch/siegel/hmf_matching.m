@@ -16,7 +16,7 @@
 //
 // So the filter on the HMF space is the EIGENSPACE of T_P for eigenvalue a_P = -a/b.
 //
-// Run: magma hmf_matching.m
+// Run: magma scratch/siegel/hmf_matching.m
 
 AttachSpec("../CHIMP/CHIMP.spec");
 load "examples/siegel/survivors_qsqrt5_gp11.m";

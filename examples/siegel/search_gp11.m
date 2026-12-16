@@ -12,7 +12,7 @@
 //   - geometric End = Z (simple abelian surface)
 // Survivors stream to survivors_gp11.m for the heavy analysis (analyze_gp11.m).
 //
-// Run: magma search_gp11.m
+// Run: magma examples/siegel/search_gp11.m
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/GP11.m": IntertwiningMatrix, PencilFromTorsion;
 import "src/InversionGP11.m": InvertGP11Fast;

@@ -2,7 +2,7 @@
 // Determines ordinary vs supersingular (p-rank) of A = Jac(C) at each l|11, which constrains
 // the Serre weight of the 2-dim pieces rho_i.
 //
-// Run: magma local_at_11.m
+// Run: magma examples/siegel/local_at_11.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

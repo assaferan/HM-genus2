@@ -5,7 +5,7 @@
 // reduction at 11), reports conductor exponents at odd primes, and prints the
 // factored Frobenius polynomial at (a prime above) 11.
 //
-// Run: magma analyze_gp11.m
+// Run: magma examples/siegel/analyze_gp11.m
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/Genus2Curve.m": Genus2CurveFromIgusa;
 import "src/Reduction.m": MinimalTwist, ConductorExponentAt, PrimesAbove;

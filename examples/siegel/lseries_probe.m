@@ -1,7 +1,7 @@
 // lseries_probe.m -- can we build the L-series of C/K and determine the conductor at 2
 // from the functional equation? (K=Q(sqrt5), 2 inert; a_2(W)=2*a_{p2}(A).)
 //
-// Run: magma lseries_probe.m
+// Run: magma examples/siegel/lseries_probe.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

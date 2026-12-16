@@ -9,7 +9,7 @@
 // We split V using one prime P0 whose 2x2 restriction C_{P0} has two distinct F11
 // eigenvalues; x1,x2 are then eigenvectors of every C_Q (Hecke operators commute).
 //
-// Run: magma refine_serre2.m
+// Run: magma scratch/siegel/refine_serre2.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

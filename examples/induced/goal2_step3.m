@@ -8,7 +8,7 @@
 // (central / unipotent / split-ss / nonsplit-ss) -- the data for covering the
 // conjugacy classes in the FS test set.
 //
-// Run: magma goal2_step3.m
+// Run: magma examples/induced/goal2_step3.m
 
 SetColumns(0);
 F<w> := QuadraticField(10); OF := Integers(F);

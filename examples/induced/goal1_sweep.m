@@ -12,7 +12,7 @@
 // Resume-aware: entries already recorded in RESF are skipped.
 // Tune CUTOFF to control how large a level we attempt.
 //
-// Run: magma goal1_sweep.m
+// Run: magma examples/induced/goal1_sweep.m
 
 SetColumns(0);
 load "examples/induced/goal1_data.m";           // defines `entries`

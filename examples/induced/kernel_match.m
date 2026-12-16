@@ -8,7 +8,7 @@
 // Skips char-0 decomposition (the memory/time bottleneck), so it reaches larger
 // levels.  Reports dim of the surviving mod-p Hecke eigenspace (>0 = match).
 //
-// Usage: set IDXS below.  Run: magma kernel_match.m
+// Usage: set IDXS below.  Run: magma examples/induced/kernel_match.m
 
 SetColumns(0);
 load "examples/induced/goal1_data.m";

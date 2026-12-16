@@ -2,7 +2,7 @@
 // identify it, and test whether the level-Pbad form genuinely realizes rho_i up to that twist
 // (consistent piece) vs the a_P^2 coincidence (jumping piece).
 //
-// Run: magma verify_twist7.m
+// Run: magma examples/siegel/verify_twist7.m
 
 SetColumns(0);
 AttachSpec("../CHIMP/CHIMP.spec");

@@ -10,7 +10,7 @@
 // check sigma irreducible (a Frobenius char poly irreducible over F_l) and verify EXACT trace
 // agreement for all good primes N(P) <= BOUND (>> the GRH Faltings-Serre bound ~ (log cond)^2).
 //
-// Usage:  magma idx:=3 grh_kernel.m            (idx into torsion_data; optional BOUND:=... )
+// Usage:  magma idx:=3 examples/torsion/grh_kernel.m            (idx into torsion_data; optional BOUND:=... )
 // Writes grh_kernel_<idx>.out. Sentinel on success: "GRH-KERNEL CERT <label>: MODULAR".
 SetColumns(0);
 load "examples/torsion/torsion_data.m";

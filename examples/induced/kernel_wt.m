@@ -4,7 +4,7 @@
 // the induced/normalized inert condition is
 //    a_(l)(f) = -a2(A,l) / Norm((l))^d  (mod 5),  d=1 for [2,4],  Norm((l))=l^2.
 // Nonzero surviving eigenspace = match.  Discrimination control: c_l -> c_l+1 -> 0.
-// Params: idx.  Run: magma -b idx:=20 kernel_w24.m
+// Params: idx.  Run: magma -b idx:=20 examples/induced/kernel_w24.m
 SetColumns(0);
 idx := StringToInteger(idx); k1 := StringToInteger(k1); k2 := StringToInteger(k2);
 load "examples/induced/goal1_data.m";
