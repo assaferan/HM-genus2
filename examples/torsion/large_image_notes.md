@@ -4,26 +4,84 @@
 mod-ℓ representation σ contains `SL₂(F_ℓ)`. In fact `G = GL₂(F_ℓ)`. σ is also not
 isomorphic to any of its quadratic twists `σ ⊗ ε` with `ε ≠ 1`.
 
-Every step is a finite computation (Frobenius witnesses, ray class groups) plus a cited theorem.
-GRH and effective Chebotarev are not used. Script: `examples/torsion/large_image.m`.
-Output: `evidence/image/large_image.txt`. It runs over all 39 curves in about 6 s.
+Every step is a finite computation (Frobenius witnesses, ray class groups, and an explicit
+rational ℓ-torsion point) plus a cited theorem. GRH and effective Chebotarev are not used.
+Scripts: `examples/torsion/large_image.m` and `examples/torsion/torsion_points.m`, for premise
+(H). Outputs: `evidence/image/large_image.txt` and `evidence/image/torsion_points.txt`.
+Together they run over all 39 curves in about 7 s.
 
-## Inputs (premises, not proved by the script)
+## Premise (H), now a theorem (`torsion_points.m`)
 
-- **(H)** `A[ℓ]^ss ≅ 1 ⊕ χ_ℓ ⊕ σ` with `σ` 2-dimensional over `F_ℓ`. This comes from the
-  dataset's F-rational ℓ-torsion point on `A = Jac(C)`: it gives the factor `1`, and the Weil
-  pairing `A[ℓ] ≅ A[ℓ]^∨(1)` gives `χ_ℓ`. Then `det σ = χ_ℓ² / χ_ℓ = χ_ℓ`. For a prime P of good
-  reduction with `P ∤ ℓ`, this yields `tr σ(Frob_P) = t_P := a_P − 1 − N(P)` and
-  `det σ(Frob_P) = N(P)`. The script does not prove that the torsion point exists. As a
-  consistency check it verifies that the Frobenius quartic mod ℓ equals
-  `(T−1)(T−N)(T² − t_P T + N)` exactly at every prime it uses.
-  Below, σ means the semisimple 2-dimensional piece. Once σ is shown irreducible, any
-  non-semisimple subquotient model of it coincides with σ.
-- **Good primes.** "Good" means `P ∤ 2ℓ·Disc(C)`, where `Disc(C)` is the discriminant of the
-  given model. At such a P the model reduces to a smooth genus-2 curve (the script also asserts
-  this). So A has good reduction at P, and σ is unramified at P by Néron–Ogg–Shafarevich. No
-  conductor computation is used, and the bad set is a superset of the true one. A superset is
-  harmless: it only adds characters to exclude in step 2.
+- **(H)** `A[ℓ]^ss ≅ 1 ⊕ χ_ℓ ⊕ σ` with `σ` 2-dimensional over `F_ℓ` and `det σ = χ_ℓ`. For a
+  prime P of good reduction with `P ∤ ℓ` this gives `tr σ(Frob_P) = t_P := a_P − 1 − N(P)` and
+  `det σ(Frob_P) = N(P)` (mod ℓ). `large_image.m` uses (H) only through these two formulas. As
+  a consistency check it also verifies that the Frobenius quartic mod ℓ equals
+  `(T−1)(T−N)(T² − t_P T + N)` at every prime it uses.
+
+**The torsion point.** For each of the 39 curves, `examples/torsion/torsion_points.m` rebuilds
+an explicit F-rational divisor class `D ∈ J(F)`, `J = A = Jac(C)`, from
+`examples/torsion/torsion_points_data.m`. It then checks `D ≠ 0` and `ℓ·D = 0` by exact
+divisor-class arithmetic over F. No floating point is used and nothing is reduced mod a prime.
+Because ℓ is prime, D has exact order ℓ. Status: **39/39 verified**, in well under a second.
+Output: `evidence/image/torsion_points.txt`. The data was found by
+`examples/torsion/find_torsion_points.m`.
+
+- 37 curves: `D = [P − Q]` for two F-rational points P, Q of C of small height. In 13 cases
+  P and Q are the two points at infinity. In 20 cases exactly one of them is at infinity, and in
+  4 cases neither is.
+- 200273.1 and 200273.2 have no F-rational point with `x = (u + v√2)/den`, `|u|,|v| ≤ 40`,
+  `den ≤ 6`, and none at infinity. For these, `D = [E − D_∞]`, where E is the degree-2 divisor
+  `u(x) = 0, y = v(x)` of a pair of conjugate points over a quadratic extension of F, and `D_∞`
+  is the divisor of poles of x. The Mumford pairs are
+  `(x² − (√2+1)x + 1, −(3√2+7)x + 2√2+3)` and `(x² + (√2−1)x + 1, 4x + √2−2)`.
+
+So every curve has a rational ℓ-torsion point. The trivial character is a **sub**
+representation in all 39 cases, and the dual case (μ_ℓ as the sub, with no rational ℓ-torsion
+point) does not arise. That case would be handled by the same argument with the roles of W and
+`V/W^⊥` swapped.
+
+**Deduction of (H).** Let `V = A[ℓ]`, a 4-dimensional `F_ℓ[G_F]`-module. Let
+`e : V × V → μ_ℓ` be the Weil pairing of the principal polarisation (the theta divisor of C).
+It is nondegenerate, alternating and Galois-equivariant: `e(gx, gy) = g·e(x, y)`. Let
+`W = ⟨D⟩ ≅ Z/ℓ`, which has trivial Galois action because D is F-rational.
+
+1. `W^⊥ = {x : e(x, D) = 1}` is 3-dimensional, because e is nondegenerate. It is Galois-stable,
+   since `e(gx, D) = e(gx, gD) = g·e(x, D)`. It contains W, since e is alternating.
+2. `V/W^⊥ ≅ μ_ℓ`. The map `x ↦ e(x, D)` is Galois-equivariant (same identity as in 1), its
+   kernel is `W^⊥`, and it is onto μ_ℓ by dimension count. So G_F acts on `V/W^⊥` by `χ_ℓ`.
+3. `M = W^⊥/W` is 2-dimensional, and e descends to it. For `x, y ∈ W^⊥` and `w, w' ∈ W`,
+   `e(x+w, y+w') = e(x, y)`, since every cross term involves W against `W^⊥`, and
+   `e(w, w') = 1`. The radical of `e|W^⊥` is `W^⊥ ∩ (W^⊥)^⊥ = W^⊥ ∩ W = W`, so the
+   descended pairing on M is nondegenerate. A nondegenerate alternating form on a 2-dimensional
+   space satisfies `e(gx, gy) = det(g|M)·e(x, y)`. Equivariance gives
+   `e(gx, gy) = χ_ℓ(g)·e(x, y)`. Hence `det(M) = χ_ℓ`.
+
+The filtration `0 ⊂ W ⊂ W^⊥ ⊂ V` has graded pieces `1, M, χ_ℓ`. By Jordan–Hölder,
+`V^ss ≅ 1 ⊕ χ_ℓ ⊕ M^ss`. Set `σ = M`. Step 1 below shows that σ is irreducible, so `M = M^ss`.
+Until then, statements about σ use only traces and determinants, and these see only `M^ss`.
+
+**Trace formula.** Let P be a prime of good reduction, `P ∤ ℓ`, `q = N(P)`. Reduction
+`A[ℓ] → Ã_P[ℓ]` is an isomorphism of `G_{F_P}`-modules, and σ is unramified at P. `Frob_P`
+(arithmetic) acts on `Ã_P[ℓ]` as the Frobenius endomorphism π. The characteristic polynomial
+of π is `T⁴ − a_P T³ + … + q²`, the reverse of `L_P(X) = 1 − a_P X + …`, and it has
+`a_P = q + 1 − #C(F_q)`. The characteristic polynomial is multiplicative along the filtration,
+and `χ_ℓ(Frob_P) = q mod ℓ` (Frob_P acts on μ_ℓ by `ζ ↦ ζ^q`). So, mod ℓ,
+
+`T⁴ − a_P T³ + … ≡ (T − 1)(T − q)(T² − tr σ(Frob_P) T + det σ(Frob_P))`.
+
+The determinant is `χ_ℓ(Frob_P) = q`, and comparing `T³` coefficients gives
+`a_P ≡ 1 + q + tr σ(Frob_P)`. So `tr σ(Frob_P) = a_P − 1 − q = −#C(F_q)`, which is exactly the
+`t_P` used by `large_image.m`. The full factorisation is the one `validate.m` and
+`large_image.m` check numerically. It is now a consequence of the theorem rather than evidence
+for the premise.
+
+## Good primes
+
+"Good" means `P ∤ 2ℓ·Disc(C)`, where `Disc(C)` is the discriminant of the
+given model. At such a P the model reduces to a smooth genus-2 curve (the script also asserts
+this). So A has good reduction at P, and σ is unramified at P by Néron–Ogg–Shafarevich. No
+conductor computation is used, and the bad set is a superset of the true one. A superset is
+harmless: it only adds characters to exclude in step 2.
 
 ## Step 1: σ is absolutely irreducible
 
@@ -129,5 +187,7 @@ Prop. 15 is applied to G directly. (It is true anyway: if `H ⊇ PSL₂` then `Z
 
 ## What remains conditional
 
-Only premise **(H)**, the existence of the F-rational ℓ-torsion point that defines σ. It belongs
-to the dataset and is not re-proved here. Everything downstream of (H) is unconditional.
+Nothing. Premise (H) used to be the dataset's unproved claim. It is now proved by the explicit
+ℓ-torsion points of `torsion_points.m`, together with the Weil-pairing argument above. The proof
+of `G = GL₂(F_ℓ)` for all 39 curves is unconditional. It uses no GRH and no unproved input:
+`torsion_points.m` gives (H), and `large_image.m` gives steps 1–4.
