@@ -1,5 +1,5 @@
 #!/bin/bash
-# Verify the banked evidence in evidence/ against torsion_data.m.
+# Verify the banked evidence in evidence/ against examples/torsion/torsion_data.m.
 #
 # The evidence is the actual product of weeks of compute, and the runs that produced it are
 # long gone -- so it needs to be checkable without re-running anything. This is pure text
@@ -11,7 +11,7 @@
 #     no MATCH. Banking one of those would silently misrepresent an unfinished run as a result.
 #   * every curve has a conjugate (881.1 / 881.2, ...) with near-identical output, so a
 #     transposed file would be easy to miss by eye.
-# Both are caught by checking the LABEL inside each file against torsion_data.m by index.
+# Both are caught by checking the LABEL inside each file against examples/torsion/torsion_data.m by index.
 #
 # Sentinel on success: "EVIDENCE: ALL PASS (...)"
 set -u
@@ -26,9 +26,9 @@ bad()  { echo "  FAIL: $*"; fail=1; }
 # Labels in Append order == idx order. (Read this way, not with mapfile: macOS ships bash 3.2,
 # and this script has to run on both the laptop and the Linux CI runner.)
 LABELS=()
-while IFS= read -r l; do LABELS+=("$l"); done < <(grep -o '"[0-9]*\.[0-9]*"' torsion_data.m | tr -d '"')
+while IFS= read -r l; do LABELS+=("$l"); done < <(grep -o '"[0-9]*\.[0-9]*"' examples/torsion/torsion_data.m | tr -d '"')
 n=${#LABELS[@]}
-if [ "$n" -ne 39 ]; then bad "expected 39 labels in torsion_data.m, found $n"; fi
+if [ "$n" -ne 39 ]; then bad "expected 39 labels in examples/torsion/torsion_data.m, found $n"; fi
 
 # ---- matches: all 39 must be present, complete, and correctly labelled ----
 nmatch=0
@@ -58,7 +58,7 @@ for i in $(seq 1 "$n"); do
   ncert=$((ncert+1))
 done
 
-note "matches:      $nmatch/$n complete, control-validated, labels agree with torsion_data.m"
+note "matches:      $nmatch/$n complete, control-validated, labels agree with examples/torsion/torsion_data.m"
 note "certificates: $ncert/$n MODULAR, 0 disagreements, sigma irreducible"
 if [ -n "$missing" ]; then note "not yet certified:$missing"; fi
 

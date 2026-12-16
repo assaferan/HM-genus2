@@ -1,5 +1,8 @@
 # Project handoff — HM-genus2 (and the new (1,11) extension)
 
+> **Note (2026-12):** this snapshot predates the repository reorganization; file names below
+> are now under `src/`, `tests/` and `examples/` (see `README.md`, "Repository layout").
+
 Status snapshot for picking up on another machine. Repo: `assaferan/HM-genus2` (GitHub,
 public, MIT). Branch `main`, all work committed and pushed. This file is the orientation;
 `CLAUDE.md` and `README.md` are the canonical per-file docs.

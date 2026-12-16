@@ -5,17 +5,17 @@ of compute on machines we do not control, and the individual runs are not reprod
 (the largest cost ~38 h each and >400 GB). They are banked here so the results survive
 independently of any scratch directory, and so they can be re-checked without re-running anything.
 
-Run `../verify_evidence.sh` to validate the whole set against `torsion_data.m`
+Run `../verify_evidence.sh` to validate the whole set against `examples/torsion/torsion_data.m`
 (pure text checking, no Magma, <1 s). It is part of `run_tests.sh`.
 
 | directory | files | what |
 |---|--:|---|
 | `matches/` | 39 | `kernel_torsion.m` output: the kernel-intersection match per curve (§4c/§4d) |
-| `certificates/` | 36 | `grh_kernel.m` output: the GRH modularity certificate per curve (§4b) |
+| `certificates/` | 37 | `grh_kernel.m` output: the GRH modularity certificate per curve (§4b) |
 | `ladic/` | 29 | `ladic_degree.m` output: the generalized-eigenspace degree sweep (§4f) |
 
-**Status: 39/39 matched, 36/39 certified.** The three outstanding certificates are the §4d giants
-(idx 37/38/39); those runs are in progress and this directory should be refreshed when they land.
+**Status: 39/39 matched, 37/39 certified.** The two outstanding certificates are the §4d giants
+idx 38/39 (785473.x); this directory should be refreshed when they land.
 
 ## What each file proves
 
@@ -53,11 +53,11 @@ covered by negative tests.
 ## Regenerating
 
 ```
-magma idx:=<i> kernel_torsion.m      # match           -> kernel_<i>.out
-magma idx:=<i> BOUND:=800 grh_kernel.m   # certificate -> grh_kernel_<i>.out
-magma idx:=<i> ladic_degree.m        # degree bound    -> stdout
+magma idx:=<i> examples/torsion/kernel_torsion.m      # match           -> kernel_<i>.out
+magma idx:=<i> BOUND:=800 examples/torsion/grh_kernel.m   # certificate -> grh_kernel_<i>.out
+magma idx:=<i> examples/torsion/ladic_degree.m        # degree bound    -> stdout
 ```
 
 The giants (idx 37/38/39) additionally need the `magma110_patch/` build on any Magma before
-V2.29-10, and must be run **one at a time** — see `run_giants_sequential.sh` and
-`run_grh_giants.sh`, whose headers record the measured costs.
+V2.29-10, and must be run **one at a time** — see `examples/torsion/run_giants_sequential.sh` and
+`examples/torsion/run_grh_giants.sh`, whose headers record the measured costs.
