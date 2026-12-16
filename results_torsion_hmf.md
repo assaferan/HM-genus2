@@ -44,6 +44,14 @@ quadratic field.
   **no char-0 eigenform** and scales with the matcher: **37 GRH modularity certificates**
   (all 27 `Q(√2)`, 10 of 12 `Q(√3)`), every one with 0 trace disagreements and `σ` irreducible
   (§4b). The 2 outstanding are the `785473` pair, pending compute, not method.
+- **"Not from an elliptic curve" is established for 4 of the 39, and open for the rest.** Where we
+  have the char-0 eigenform the Hecke field is large — degree 18 for `881`, 5 for `14303` (§4e).
+  A scalable mod-ℓ test (§4f) gives `dim G = 2` for `145161.2`, but that is equally consistent with
+  two rational newforms congruent mod 13, so it does not settle that curve. The test is
+  **one-sided**: it is silent unless `ℓ` ramifies in the Hecke field (or there is a congruence),
+  as it was for 24 of the 27 curves tried, and `881` (`[E:Q] = 18`, test silent) shows an
+  inconclusive result carries no information.
+  This is a limit of the method, not of compute.
 - Working with the mod-ℓ eigenvector costs nothing in strength: the space is characteristic 0 to
   begin with, and the Hecke matrices are ℓ-integral (checked, `verify_lattice.m`), so the
   **Deligne–Serre lifting lemma** produces a characteristic-0 Hilbert newform of the same weight
@@ -519,25 +527,27 @@ and `881.2` share the same degree-18 field; the `14303` field is `Q(ζ₁₁)⁺
 `≫ 1`, so `σ ≅ ρ̄_{f,λ}` comes from an abelian variety of dimension 18 (resp. 5), **confirming
 these mod-ℓ representations do not arise from elliptic curves** — the "not dimension 1" point.
 
-**Scope / open item.** This is established only for the four isolated forms. The remaining 34
-kernel matches (§4c, including the three giants) are *certificates*: the mod-ℓ survivor
-eigenvalues lie in `F_ℓ`, which does **not** by itself pin `[E:Q]`. Extending the
-"not-dimension-1" statement to the giants needs either eigenform isolation (the expensive char-0
-step) or a degree lower bound argued directly from the survivor data — the method of §4f.
+**Scope.** This argument needs the Hecke field, and the Hecke field needs the char-0 eigenform. We
+have that for exactly these **four** curves. For the other **35** the match is a *certificate*: the
+survivor eigenvalues lie in `F_ℓ`, which does not by itself pin `[E:Q]`. §4f develops a test that
+avoids eigenform isolation; §4f also reports, honestly, how far it actually got.
 
 ### 4f. A cheap degree lower bound from the survivor (mod-ℓ generalized eigenspace)
 
 The kernel survivor is the mod-ℓ eigenvector `v` with `v·T_P = t_P·v`, `t_P = −#C(𝔽_P) mod ℓ`. By
 **multiplicity one**, the `m`-adic Hecke module at the maximal ideal `m` cut out by this system is
-free of rank 1, so the mod-ℓ **generalized** eigenspace `G` has `dim_{F_ℓ} G = [E_λ:Q_ℓ]`, where
-`λ | ℓ` is the prime of the Hecke field `E` picked out by the fingerprint (residue degree 1). Since
-`[E:Q] = Σ_{λ|ℓ} [E_λ:Q_ℓ] ≥ [E_λ:Q_ℓ] = dim G`,
+free of rank 1 over the completed Hecke algebra `T_m`, so the mod-ℓ **generalized** eigenspace `G`
+has `dim_{F_ℓ} G = rank_{Z_ℓ} T_m = Σ [E_{f,λ}:Q_ℓ]`, the sum over the Galois orbits of newforms
+`f` congruent to the survivor mod `m`, with `λ` the prime of `E_f` that `m` picks out (residue
+degree 1, by construction of the fingerprint). Multiplicity one does **not** rule out such
+congruences: it makes the exact eigenspace `G[m]` 1-dimensional however many forms lie in `m`.
+So `dim G > 1` means one of two things: either a single newform with `[E_λ:Q_ℓ] = e_λ > 1`
+(so `[E:Q] > 1`, and `σ` does not arise from an elliptic curve), or two or more newforms
+congruent mod `m`, which may all be rational. The test alone cannot tell these apart. It
+certifies `[E:Q] > 1` only when a congruence is excluded by other means — for `14303` the
+char-0 eigenform is known (§4e) and `dim G = 5 = [E:Q]`, with `11` totally ramified in `E`.
 
-> **`dim G > 1` ⇒ `[E:Q] > 1`** — the newform is not rational, so `σ` does not arise from an
-> elliptic curve.
-
-(The 1-dimensional survivor rules out any *other* newform congruent mod ℓ, so `G` is "pure" and
-`dim G` is exactly `[E_λ:Q_ℓ]`.) Crucially `dim G` is computed by the **increasing chain of nested
+Crucially `dim G` is computed by the **increasing chain of nested
 kernels**
 ```
 E₁ = survivor,   E_{k+1} = { w : w·(T_i − c_i) ∈ E_k  for all i },   G = lim_k E_k,
@@ -545,21 +555,67 @@ E₁ = survivor,   E_{k+1} = { w : w·(T_i − c_i) ∈ E_k  for all i },   G = 
 i.e. the **same `F_ℓ` linear algebra as the survivor** — so it **scales to the giant dimensions**
 (unlike any char-0 lift). Validated (`ladic_degree.m`):
 
-| form | ℓ | `dim G = [E_λ:Q_ℓ]` | certificate | known `[E:Q]` |
+| form | ℓ | `dim G` | what it shows | known `[E:Q]` |
 |---|--:|--:|---|--:|
-| 14303 | 11 | **5** (chain `1→2→3→4→5`) | `[E:Q] ≥ 5` — **scalable** | 5 |
-| 881 | 13 | 1 (`λ` split, residue deg 1) | falls back to recognition | 18 |
+| 14303 | 11 | **5** (chain `1→2→3→4→5`) | consistent with `e_λ = 5` | 5 |
+| 881 | 13 | **1** (`λ` split, residue deg 1) | **nothing** | **18** |
 
-When `dim G = 1` (λ split, residue degree 1) we have `a_P ∈ Z_ℓ` and the generalized-eigenspace
-test is inconclusive. A fallback then reconstructs `a_P`'s minimal polynomial from an ℓ-adic Hensel
-lift of `v` (LLL, find-at-half / verify-at-full) — for 881 it recovers the **degree-18** field,
-isomorphic to the known Hecke field. But that lift is `O(dim³)` and is used **only at small
-dimension**; it does **not** scale to `dim ≈ 55000`.
+**The test is one-sided, and the `881` row is the proof.** There the Hecke field is known to have
+degree 18, and `dim G` is nevertheless 1. So `dim G = 1` is not weak evidence for `[E:Q] = 1`; it is
+*no* evidence either way. It says only that `λ` is unramified over `ℓ` and that no other form is
+congruent, which is a fact about how `ℓ` splits, not about how big `E` is. Any reading of an inconclusive result
+as "probably an elliptic curve" would be wrong.
 
-**For the giants**, then, we compute `dim G` by nested kernels (reusing the patched build of §4d,
-and only ~6 fingerprint primes — the survivor is 1-dimensional after 2): if `dim G > 1`, `[E:Q] > 1`
-is certified and the computation scales, closing the "not-dimension-1" gap for that curve; if
-`dim G = 1`, its `λ` is split and we would need eigenform isolation.
+#### What the sweep actually found
+
+We ran `ladic_degree.m` over the **27** curves of dimension `≤ 8345` (`run_ladic_shards.sh`; the
+12 larger ones, idx 22–27 and 34–39, were never attempted). Results:
+
+| outcome | curves | |
+|---|--:|---|
+| `dim G > 1`, `[E:Q] > 1` known from §4e | **2** | `14303.1`, `14303.2` (`dim G = 5`) |
+| `dim G > 1`, not settled | **1** | `145161.2` (`dim G = 2`, at dim 6827): `[E:Q] ≥ 2`, **or** a mod-13 congruence |
+| `dim G = 1`, recovered by the ℓ-adic fallback | **2** | `881.1`, `881.2` (degree 18, at dim 441) |
+| `dim G = 1`, fallback out of reach (`dim > 2000`) | 18 | inconclusive |
+| `dim G = 1`, fallback ran and **failed** | 4 | `20447.3/.6`, `24889.1/.2` |
+
+So the scalable test settled **no new curve** beyond what §4e already knew. `145161.2` is the one
+case where it said something, and what it says is "`[E:Q] ≥ 2` or a congruence". Deciding between
+the two needs the action of `T_P` on an ℓ-adic lift of `G` (irreducible characteristic polynomial
+over `Q_ℓ` ⇒ one form), which at dim 6827 is the `O(dim³)` step the fallback cannot reach.
+
+**The ℓ-adic fallback failed where it ran.** When `dim G = 1` we have `a_P ∈ Z_ℓ` and can
+try to reconstruct `a_P`'s minimal polynomial from a Hensel lift of `v` (LLL, find-at-half /
+verify-at-full). This is what recovers degree 18 for `881` at dim 441. But it is `O(dim³)`, and on
+`24889.1` (dim 1038) it returned **no relation at all for any of 12 primes**, even after raising the
+precision from 400 to 1200 and the degree cap from 25 to 40. A diagnostic added for this run
+distinguishes "recovered degree 1" from "found nothing"; only `24889.1` was re-run with it
+(`evidence/ladic/retry_7.log`). The other three ran the older code, which prints the same line
+for both, and the `20447.3` re-run at precision 1200 (`retry_5.log`) did not finish. So the last
+row reads: failed at precision ≤ 1200 and degree ≤ 40. It carries no information about `[E:Q]`,
+and a larger cap or precision might still succeed.
+
+#### Where this leaves the claim
+
+> **"σ does not arise from an elliptic curve" is established for 4 of the 39 curves:** `881.1`,
+> `881.2` (`[E:Q] = 18`) and `14303.1`, `14303.2` (`[E:Q] = 5`), all by explicit Hecke field
+> (§4e). For the other 35 it is **open**, in the strict sense that we have no evidence in either
+> direction; `145161.2` is the one of these where the test of §4f returned something, and it
+> does not decide the question.
+
+This is a limitation of the method, not of the computation, and more machine time will not move it.
+With no congruence, `dim G = [E_λ:Q_ℓ] = e_λ`, the ramification index of `λ`, since the fingerprint
+forces residue degree 1. So whenever `λ` is unramified over `ℓ` — which was the case for 24 of the
+27 we tested, and is the generic case, since `ℓ` must divide `disc(E)` to ramify — the test is
+silent no matter how large `[E:Q]` really is. Closing the gap needs the char-0 eigenform, i.e. the
+`NewformDecomposition` step that is already known to be intractable past dim ~2600 (§4c).
+
+Two things are worth saying alongside the negative result, without overselling either. First, the
+four curves where we *do* know the degree span both residual primes and give degrees 18 and 5 —
+there is no case in the dataset where a Hecke field turned out to be rational. Second, a rational
+Hecke field would be a strong coincidence at these conductor sizes, so the expectation is that the
+remaining 35 behave like the four. That is an expectation, not a theorem, and the write-up should
+not dress it as more.
 
 **Caveat — certificates vs. cutters.** The kernel method yields a *match certificate*
 (1-dim surviving mod-ℓ eigenspace + control), not the char-0 eigenform, so it does **not**
