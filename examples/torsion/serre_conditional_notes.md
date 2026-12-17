@@ -32,9 +32,13 @@ the fingerprint set: 14 primes P ∤ 2ℓ·Disc(C) with t_P = −#C(𝔽_P) mod 
 For 35 curves 𝔏 is the match level. For 881.x and 4057.x it is the match level times 𝔭₂; there
 f can be taken of level 𝔭₂³·𝔭₈₈₁ resp. 𝔭₂²·𝔭₄₀₅₇, the match level.
 
-As a byproduct, under (S⁺) the conductor N(σ) is determined exactly. It equals 𝔏 for the 35, and
-the match level for 881.x and 4057.x. So in those four cases σ is less ramified at 2 than A, by
-exactly one. This is consistent with ℓ dividing the component group, see the section on the level.
+As a byproduct, under (S⁺) the conductor N(σ) equals 𝔏 for the 35 curves that are good at 2: a
+proper divisor would give g at least two old copies at 𝔏, so dim E(𝔏) ≥ 2. For 881.x and 4057.x
+we only prove N(σ) | 𝔏. That σ lives at the match level, one power of 𝔭₂ below 𝔏, is consistent
+with ℓ dividing the component group at 𝔭₂, but it is **not proved**: a newform of level 𝔏 congruent
+to f could reduce into the same exact eigenspace, so dim E(𝔏) = 2 does not exclude it. The exact
+value of n_{𝔭₂}(A) is not known either. The Euler factor at 𝔭₂ is 1 − T (toric rank 1), so
+n_{𝔭₂}(A) = 3 for 4057.x and n_{𝔭₂}(A) ∈ {3, 4} for 881.x.
 
 **What is assumed.** Only (S⁺), plus the published theorems listed next, whose exact statements
 I have not checked line by line.
@@ -140,10 +144,15 @@ eigensystems, so U_P for P | 𝔏 and the old forms cause no trouble.
 **Lattice.** Magma represents T_Q as `bm·T_big·bmi` (`hecke.m`, `restriction`). Here T_big is
 the action on functions on the finite quaternionic set. In weight 2 its entries are
 neighbour counts, integers for every Q (`definite.m`, `HeckeOperatorDefiniteBig`). The matrix bm
-has rows e_i − (w_i/g)e_k, with w the stabiliser masses (`Zcomplement`), and bmi is 0/1.
+has rows e_i − (w_i/g)e_k, with w Magma's masses (`Zcomplement`), and bmi is 0/1. In
+`InnerProductMatrixBig` (`definite.m`) the mass of class i is (ulcm div u_i), divided by the GCD
+of all of them, where u_i is the order of the stabiliser of class i and ulcm is the LCM of the
+u_j. In `Zcomplement`, g is the GCD of the w_i when that GCD is one of them, and otherwise
+min(w_i), which is itself a mass.
 - If ℓ divides no mass, Magma's coordinate lattice Λ = (cusp space) ∩ ℤ_(ℓ)ⁿ is stable under
   **every** T_Q.
-- The masses divide orders of finite subgroups of B^×/F^×. An element of prime order p there
+- Every prime dividing a mass (or g) divides ulcm, hence some u_j, the order of a finite subgroup
+  of B^×/F^×. An element of prime order p there
   generates a CM quadratic extension of F containing a primitive root of unity of order p or 2p.
   So φ(p) | 4, and p ∈ {2, 3, 5}.
 - Hence Λ is 𝕋-stable for ℓ ∈ {11, 13}, on every space. `serre_unique.m` also checks it directly
@@ -187,9 +196,12 @@ Notes on the criterion:
 - **dim G is irrelevant.** The generalized eigenspace dimension G of §4f does not enter. It can
   be > 1, as for 14303.x (5) and 145161.2 (2), without affecting uniqueness. The proof uses the
   exact eigenspace E. E is lattice-dependent, which is why the lattice paragraph is needed.
-- **The exponent in step 5.** If N(σ) were a proper divisor of 𝔏′, the old copies of g would make
-  dim E(𝔏′) ≥ 2. If N(σ) were 𝔏 ≠ 𝔏′, g's own new line would make dim E(𝔏) ≥ d(𝔏/𝔏′) + 1. This
-  is the "byproduct" above: under (S⁺), N(σ) = 𝔏′.
+- **The exponent in step 5.** For the 35 curves with 𝔏 = 𝔏′, a proper divisor N(σ) of 𝔏 would
+  give g at least two old copies at 𝔏, and Lemma 2 (one form at a time) makes dim E(𝔏) ≥ 2. For
+  881.x and 4057.x (𝔏 ≠ 𝔏′) no such conclusion is drawn. Reductions of distinct congruent forms
+  need not be independent in E: 14303.x has dim G = 5 but survivor 1. So a newform new at 𝔏
+  congruent to f is not excluded, and nor is N(σ) = 𝔭₂^{e2} with part of the odd level dropped.
+  Theorem (*) needs only N(σ) | 𝔏 and does not use the exponent.
 
 ## Coverage: 39 of 39
 

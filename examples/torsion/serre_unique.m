@@ -49,7 +49,8 @@ printf "  %o fingerprint primes (norms): %o\n", #fp, [Norm(t[1]) : t in fp];
 // finite quaternionic set, where every Hecke operator is an integer matrix of neighbour counts),
 // with right inverse bmi.  If both are l-integral, Magma's coordinate lattice is
 // (cusp subspace) meet Z_(l)^n, which is stable under every Hecke operator.  bm has entries
-// 1 and -w_i/g with w the stabiliser masses, so it suffices that l divides no mass.
+// 1 and -w_i/g with w Magma's masses (ulcm div #stabiliser_i, over their GCD; g a mass), so it
+// suffices that l divides no mass.
 function LatticeOK(M, l)
     ip := M`InnerProductBig;                         // diagonal masses (sparse)
     masses := [Integers()| ip[i,i] : i in [1..Nrows(ip)]];
