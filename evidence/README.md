@@ -13,7 +13,7 @@ Run `../verify_evidence.sh` to validate the whole set against `examples/torsion/
 | `matches/` | 39 | `kernel_torsion.m` output: the kernel-intersection match per curve (§4c/§4d) |
 | `certificates/` | 37 | `grh_kernel.m` output: the GRH modularity certificate per curve (§4b) |
 | `ladic/` | 29 | `ladic_degree.m` output: the generalized-eigenspace degree sweep (§4f) |
-| `serre/` | 27 | `serre_unique.m` output: uniqueness of the eigensystem at the provable level (`examples/torsion/serre_conditional_notes.md`); checked by `examples/torsion/serre_gate.m` |
+| `serre/` | 31 | `serre_unique.m` output: uniqueness of the eigensystem at the provable level (`examples/torsion/serre_conditional_notes.md`); checked by `examples/torsion/serre_gate.m` |
 
 **Status: 39/39 matched, 37/39 certified.** The two outstanding certificates are the §4d giants
 idx 38/39 (785473.x); this directory should be refreshed when they land.

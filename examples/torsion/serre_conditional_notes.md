@@ -195,9 +195,9 @@ Notes on the criterion:
 
 `serre_gate.m` (in `run_tests.sh`) re-proves the level bound for all 39 curves and checks the
 Hecke evidence at that level:
-- 27 curves were re-run live with `serre_unique.m`, which also checks the lattice; output in
+- 31 curves were re-run live with `serre_unique.m`, which also checks the lattice; output in
   `evidence/serre/`.
-- For the other 12 the criterion is dim E(base) = 1. That is exactly the banked `kernel_torsion.m`
+- For the other 8 the criterion is dim E(base) = 1. That is exactly the banked `kernel_torsion.m`
   survivor at exactly this level (`evidence/matches/`). The fingerprint primes there are
   P ∤ 2ℓ·base, and base is the odd support of Disc(C), so they are good primes.
 
@@ -215,9 +215,9 @@ Hecke evidence at that level:
 | 16, 17 | 161089.2, .3 | ℚ(√2) | 11 | 161089 | 0 | 6879 | 1 / 1 / 1 | live |
 | 18, 19 | 173111.2, .5 | ℚ(√2) | 13 | 173111 | 0 | 7649 | 1 / 1 / 1 | live |
 | 20, 21 | 200273.1, .2 | ℚ(√2) | 11 | 200273 | 0 | 8345 | 1 / 1 / 1 | live |
-| 22 | 243049.2 | ℚ(√2) | 13 | 243049 | 0 | 11371 | 1 | banked kernel |
-| 23, 24 | 312769.2, .3 | ℚ(√2) | 11 | 312769 | 0 | 13095 | 1 | banked kernel |
-| 25 | 328329.2 | ℚ(√2) | 13 | 328329 | 0 | 15359 | 1 | banked kernel |
+| 22 | 243049.2 | ℚ(√2) | 13 | 243049 | 0 | 11371 | 1 / 1 / 1 | live |
+| 23, 24 | 312769.2, .3 | ℚ(√2) | 11 | 312769 | 0 | 13095 | 1 / 1 / 1 | live |
+| 25 | 328329.2 | ℚ(√2) | 13 | 328329 | 0 | 15359 | 1 / 1 / 1 | live |
 | 26, 27 | 478593.1, .4 | ℚ(√2) | 11 | 478593 | 0 | 22719 | 1 | banked kernel |
 | 28, 29 | 4057.1, .2 | ℚ(√3) | 11 | 32456 | ≤ 3 (reg. model, Φ = ℤ/11) | 4058 | 1 (at e′=2) / 2 / 2 | live |
 | 30, 31 | 65209.2, .3 | ℚ(√3) | 13 | 65209 | 0 | 5532 | 1 / 1 / 1 | live |
@@ -243,15 +243,14 @@ provable 𝔏 = match·𝔭₂. That cost seconds and minutes respectively: dim 
   - for 881.x and 4057.x, `RegularModel` and `IntersectionMatrix` at 𝔭₂ (component count and
     self-intersections);
   - for idx 37–39, the patched V2.29-9 build of `results_torsion_hmf.md` §4d.
-- **Banked survivors for 12 curves.** They come from the earlier `kernel_torsion.m` runs, not
+- **Banked survivors for 8 curves (idx 26, 27, 34–39).** They come from the earlier `kernel_torsion.m` runs, not
   from `serre_unique.m`. The computation is the same, but the explicit lattice check was not run
   on those spaces; the structural argument (masses only divisible by 2, 3, 5) covers it.
   Re-running them live costs, by the measured `kernel_torsion.m` times:
 
   | idx | dim | time | memory |
   |---|--:|---|---|
-  | 22–25 | 11–15k | 0.5–0.8 h each | ~12–25 GB (estimated, ∝ dim²) |
-  | 26–27 | 22719 | ~1.5 h each | probably > 48 GB |
+  | 26–27 | 22719 | ~1.5 h each on the original host; ~0.5–1 h here | ~45 GB peak (extrapolated from 21 GB at dim 15359), too close to this 48 GB machine |
   | 34 | 31774 | 3.4 h | |
   | 35–36 | 39418 | 6.1 h each | |
   | 37 | 47728 | 10.5 h | |

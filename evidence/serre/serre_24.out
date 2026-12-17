@@ -1,0 +1,7 @@
+Loading "examples/torsion/torsion_data.m"
+Loading "examples/torsion/serre_level.m"
+# serre_unique idx=24 312769.3 (d=2, l=11)
+  level bound: N(sigma) | base * p2^0, base norm 312769; at p2: good at p2 (v_p2(Disc)=0)
+  14 fingerprint primes (norms): [ 9, 25, 7, 7, 169, 17, 17, 361, 23, 23, 841, 31, 31, 1369 ]
+  e=0 Lnorm=312769 dim=13095 survivor=1 control=0 lattice=true (max mass 4)  [623.0s]
+SERRE-UNIQUE 312769.3: PASS  idx=24 l=11 Lnorm=312769 e2=0 eprime=0 surv(Lprime)=1 surv(L)=1 expected=1 dim(L)=13095 control(L)=0 lattice=true
