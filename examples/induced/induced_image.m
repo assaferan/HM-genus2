@@ -11,7 +11,8 @@
 //    sigma is unramified at P and char poly sigma(Frob_P) = x^2 - (a_P(f) mod lambda) x + N(P),
 //    with a_P(f) the EXACT Hecke eigenvalue in the Hecke field E (an algebraic integer), reduced
 //    modulo the prime lambda | p of E.
-//  * det sigma = chi_p^{-1} has values in F_p^*, and F_p^* consists of squares in k (k = F_{p^2}).
+//  * det sigma = chi_p (arithmetic Frobenius; the .tex writes eps^{-1} with geometric Frobenius,
+//    see the notes) has values in F_p^*, and F_p^* consists of squares in k (k = F_{p^2}).
 //    So for g in G = sigma(G_F), s = g / sqrt(det g) lies in SL_2(k), and Gt := (scalars*G) cap
 //    SL_2(k) contains, for each good P, an element with tr(s)^2 = u_P := a_P^2 / N(P).
 //  * (MAX) For every conjugacy class of maximal subgroups M of SL_2(k) (Magma's
