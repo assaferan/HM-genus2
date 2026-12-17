@@ -172,6 +172,11 @@ Checked LMFDB: **neither form is in it** — the HMF API returns no records for 
 
 ### 4b. Modularity theorems (under GRH): 37 certificates
 
+> **Superseded.** The prime bound used here is not justified, even under GRH (`notes/grh_bound_report.md`).
+> The rigorous replacement is a conditional theorem for all 39 curves: if σ is modular (Serre's
+> conjecture over F), then σ ≅ ρ̄_{f,λ} for the matched form f. See
+> `serre_conditional_notes.md` (`serre_unique.m`, `serre_gate.m`).
+
 #### The two worked examples (char-0 route)
 
 For curve `14303.1` we upgrade the match to a **theorem under GRH**, following the idx-33

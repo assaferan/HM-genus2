@@ -117,6 +117,12 @@ run_magma "examples/torsion/torsion_points.m (rational l-torsion point, 39 curve
 # Induced examples (idx 33 mod 7, idx 5 mod 5): rhobar_{f,lambda} has image containing SL_2(F_{p^2}),
 # and Proj sigma^tau != Proj sigma, from exact Hecke eigenvalues of f; no GRH (~30 s).
 run_magma "examples/induced/induced_image.m (rhobar_f image contains SL_2(F_49), SL_2(F_25))" "INDUCED-IMAGE: ALL PASS (2/2)" examples/induced/induced_image.m
+# Conditional theorem (*) of examples/torsion/serre_conditional_notes.md: IF sigma is modular, then
+# sigma ~ rhobar_f. Re-proves N(sigma) | L for all 39 curves live (discriminant + minimal regular
+# model at p2) and checks the banked uniqueness evidence at that L (evidence/serre, evidence/matches).
+run_magma "examples/torsion/serre_gate.m (level bound + unique eigensystem, 39 curves)" "SERRE-UNIQUE: ALL PASS (39/39)" examples/torsion/serre_gate.m
+# One live uniqueness run: 881.1 at L = p2^4*P881, absorbing the e=3 old forms (dim 881, ~35 s).
+run_magma "examples/torsion/serre_unique.m (881.1 live at L = p2^4*881)" "SERRE-UNIQUE 881.1: PASS" idx:=1 examples/torsion/serre_unique.m
 
 echo
 echo "== Magma: full-pipeline gate (needs CHIMP) =="

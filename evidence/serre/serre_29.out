@@ -1,0 +1,10 @@
+Loading "examples/torsion/torsion_data.m"
+Loading "examples/torsion/serre_level.m"
+# serre_unique idx=29 4057.2 (d=3, l=11)
+  level bound: N(sigma) | base * p2^3, base norm 4057; at p2: v_p2(Disc)=7, minimal regular model has m=5 components (all self-int <= -2, mults [ 1, 1, 1, 1, 1 ]), Phi=[ 11 ]
+  14 fingerprint primes (norms): [ 3, 25, 49, 13, 13, 289, 361, 23, 23, 841, 961, 37, 37, 1681 ]
+  e=0 Lnorm=4057 dim=340 survivor=0 lattice=true (max mass 12)  [0.5s]
+  e=1 Lnorm=8114 dim=1016 survivor=0 lattice=true (max mass 4)  [0.6s]
+  e=2 Lnorm=16228 dim=2030 survivor=1 lattice=true (max mass 4)  [57.5s]
+  e=3 Lnorm=32456 dim=4058 survivor=2 control=0 lattice=true (max mass 2)  [130.0s]
+SERRE-UNIQUE 4057.2: PASS  idx=29 l=11 Lnorm=32456 e2=3 eprime=2 surv(Lprime)=1 surv(L)=2 expected=2 dim(L)=4058 control(L)=0 lattice=true
