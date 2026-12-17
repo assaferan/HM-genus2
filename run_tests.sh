@@ -114,6 +114,10 @@ run_magma "examples/torsion/large_image.m (image = GL_2(F_l), 39 curves)" "LARGE
 # Its premise: an explicit F-rational point of order l on each Jacobian (<1 s).
 run_magma "examples/torsion/torsion_points.m (rational l-torsion point, 39 curves)" "TORSION-POINTS: ALL PASS (39/39)" examples/torsion/torsion_points.m
 
+# Induced examples (idx 33 mod 7, idx 5 mod 5): rhobar_{f,lambda} has image containing SL_2(F_{p^2}),
+# and Proj sigma^tau != Proj sigma, from exact Hecke eigenvalues of f; no GRH (~30 s).
+run_magma "examples/induced/induced_image.m (rhobar_f image contains SL_2(F_49), SL_2(F_25))" "INDUCED-IMAGE: ALL PASS (2/2)" examples/induced/induced_image.m
+
 echo
 echo "== Magma: full-pipeline gate (needs CHIMP) =="
 if [ "${RUN_CHIMP_TESTS:-1}" != "1" ]; then
