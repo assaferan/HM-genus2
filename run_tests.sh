@@ -109,6 +109,11 @@ run_magma "examples/torsion/verify_lattice.m (Hecke matrices l-integral)" "LATTI
 # easy unconditional (GRH-free) route. One curve at a small bound; instant.
 run_magma "examples/torsion/image_probe.m (14303.1 not dihedral)" "IMAGE PROBE: DONE" idx:=3 BOUND:=200 examples/torsion/image_probe.m
 
+# Unconditional large image (no GRH): sigma has image GL_2(F_l) for all 39 curves (~6 s).
+run_magma "examples/torsion/large_image.m (image = GL_2(F_l), 39 curves)" "LARGE-IMAGE: ALL PASS (39/39)" examples/torsion/large_image.m
+# Its premise: an explicit F-rational point of order l on each Jacobian (<1 s).
+run_magma "examples/torsion/torsion_points.m (rational l-torsion point, 39 curves)" "TORSION-POINTS: ALL PASS (39/39)" examples/torsion/torsion_points.m
+
 echo
 echo "== Magma: full-pipeline gate (needs CHIMP) =="
 if [ "${RUN_CHIMP_TESTS:-1}" != "1" ]; then
