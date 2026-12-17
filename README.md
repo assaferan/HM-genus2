@@ -76,6 +76,7 @@ The paper column is filled in once the paper's numbering settles.
 | `A[ℓ]^ss = 1 + χ_ℓ + σ` for all 39 | `examples/torsion/validate.m` | gate | |
 | All 39 matched to Hilbert newforms | `examples/torsion/kernel_torsion.m` | `evidence/matches/` | |
 | `σ ≅ ρ̄_f` for 37 of 39 (GRH) | `examples/torsion/grh_kernel.m` | `evidence/certificates/` | |
+| `σ ≅ ρ̄_f` for all 39, **if σ is modular** (Serre's conjecture over `F`) | `examples/torsion/serre_unique.m`, `serre_gate.m`; see `serre_conditional_notes.md` | `evidence/serre/`, gate | |
 | Explicit forms for 881.1 and 14303.1 | `examples/torsion/sweep.m`, `grh_881.m`, `grh_14303.m` | `examples/torsion/hecke_cutters.m` | |
 | Lifting hypothesis: Hecke matrices are ℓ-integral | `examples/torsion/verify_lattice.m` | gate | |
 | No `σ` is dihedral | `examples/torsion/image_probe.m` | `evidence/image/` | |

@@ -58,8 +58,24 @@ for i in $(seq 1 "$n"); do
   ncert=$((ncert+1))
 done
 
+# ---- serre: each banked serre_unique.m run must PASS, with the label and idx of its file ----
+# (idx 26, 27, 34-39 have no serre file: they rely on the kernel_torsion.m survivor in matches/.)
+nserre=0
+for f in "$EV"/serre/serre_*.out; do
+  [ -e "$f" ] || continue
+  i=${f##*/serre_}; i=${i%.out}
+  lab="${LABELS[$((i-1))]}"
+  line=$(grep "^SERRE-UNIQUE $lab: " "$f" | tail -1)
+  [ -n "$line" ]                                 || { bad "serre idx $i: no 'SERRE-UNIQUE $lab:' line (label mismatch or unfinished run)"; continue; }
+  echo "$line" | grep -q "SERRE-UNIQUE $lab: PASS" || { bad "serre idx $i ($lab): not PASS"; continue; }
+  echo "$line" | grep -q " idx=$i "              || { bad "serre idx $i ($lab): idx field disagrees with file name"; continue; }
+  echo "$line" | grep -q "lattice=true"          || { bad "serre idx $i ($lab): lattice check not recorded"; continue; }
+  nserre=$((nserre+1))
+done
+
 note "matches:      $nmatch/$n complete, control-validated, labels agree with examples/torsion/torsion_data.m"
 note "certificates: $ncert/$n MODULAR, 0 disagreements, sigma irreducible"
+note "serre:        $nserre live serre_unique.m runs PASS, labels and idx agree"
 if [ -n "$missing" ]; then note "not yet certified:$missing"; fi
 
 # Evidence present on disk but not committed is evidence that does not exist for anyone else.
@@ -70,7 +86,7 @@ if [ "${EV}" = "evidence" ] && command -v git >/dev/null 2>&1 && git rev-parse -
   untracked=0
   # Every evidence subdirectory, not just the three checked above -- an untracked file in a
   # directory this loop forgets is exactly the blind spot that shipped an empty evidence/ once.
-  for f in "$EV"/matches/*.out "$EV"/certificates/*.out "$EV"/ladic/*.log "$EV"/image/*.txt; do
+  for f in "$EV"/matches/*.out "$EV"/certificates/*.out "$EV"/ladic/*.log "$EV"/image/*.txt "$EV"/serre/*.out; do
     [ -e "$f" ] || continue
     git ls-files --error-unmatch "$f" >/dev/null 2>&1 || untracked=$((untracked+1))
   done
