@@ -123,6 +123,9 @@ run_magma "examples/induced/induced_image.m (rhobar_f image contains SL_2(F_49),
 run_magma "examples/torsion/serre_gate.m (level bound + unique eigensystem, 39 curves)" "SERRE-UNIQUE: ALL PASS (39/39)" examples/torsion/serre_gate.m
 # One live uniqueness run: 881.1 at L = p2^4*P881, absorbing the e=3 old forms (dim 881, ~35 s).
 run_magma "examples/torsion/serre_unique.m (881.1 live at L = p2^4*881)" "SERRE-UNIQUE 881.1: PASS" idx:=1 examples/torsion/serre_unique.m
+# Curve A (Q(sqrt5), (1,11)): A_true[11]^ss = chi_{-1} + chi_{-1}chi_11 + rho, and rho ~ rhobar_g (x) chi_{-1}
+# for the level-p newform g at 146 primes; from banked data, no curve reconstruction (~2 min).
+run_magma "examples/siegel/curveA_structure.m (Curve A mod-11 structure)" "CURVEA-STRUCTURE: PASS" examples/siegel/curveA_structure.m
 
 echo
 echo "== Magma: full-pipeline gate (needs CHIMP) =="

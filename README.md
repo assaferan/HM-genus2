@@ -64,6 +64,7 @@ The paper column is filled in once the paper's numbering settles.
 | `Q(√2)` (1,5) survivors and their Frobenius data | `examples/siegel/search_quadratic*.m`, `analyze_survivors.m`, `data_qsqrt2.m` | `examples/siegel/data_qsqrt2.txt` | |
 | `Q(√5)` (1,11) Curve A | `examples/siegel/search_qsqrt5_gp11*.m`, `verify_curveA.m`, `data_qsqrt5_gp11.m` | `examples/siegel/results_gp11.md` | |
 | Mod-11 representations of Curve A | see `examples/siegel/results_mod11_serre.md` | `*_out.txt` next to each script | |
+| Curve A: `A[11]^ss = χ₋₁ + χ₋₁χ₁₁ + ρ` on `A_true`, `ρ ≅ ρ̄_g ⊗ χ₋₁` at 146 primes (corrects the two-irreducible-pieces claim) | `examples/siegel/curveA_structure.m`, `curveA_true_model.m` | gate | |
 | **Source 2 — induced from `F`** | | | |
 | Goal 1: 25 of 75 entries matched to Hilbert newforms | `examples/induced/kernel_sweep.m`, `goal1_sweep.m` | `kernel_sweep_out.txt`, `goal1_results.txt` | |
 | idx 33: `A[7]` induced and irreducible | `examples/induced/goal2_image.m` | `goal2_image_out.txt` | |

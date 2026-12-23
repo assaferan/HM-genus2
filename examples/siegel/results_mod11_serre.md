@@ -1,5 +1,42 @@
 # Mod-11 Galois representations of the (1,11) curves — Serre modularity evidence
 
+> **CORRECTION (2026-12-23): `A[11]` is not two irreducible 2-dimensional pieces.** Over the
+> twist `A_true` of the "conductor at 2" section,
+> `A_true[11]^ss = χ₋₁ ⊕ χ₋₁χ₁₁ ⊕ ρ`, where `χ₋₁` is the quadratic character of `K(i)/K` and `ρ`
+> is irreducible over `F₁₁`. So `A_true ⊗ χ₋₁` has `1` and `χ₁₁` as constituents, the
+> same shape `1 + χ + σ` as the torsion curves in `examples/torsion/`. Checked by
+> `curveA_structure.m` (gate sentinel `CURVEA-STRUCTURE: PASS`):
+> - On the model behind `mod11_frobdata.txt`, the mod-11 Frobenius characteristic polynomial is
+>   `(x − s)(x − s·N(P))·(quadratic)` with `s = ±1` at 290/290 primes.
+> - On `A_true` (banked as `curveA_true_model.m`), `s = χ₋₁(P)` at 282/282 primes (the 8 primes
+>   with `a_P = 0` fix no sign). The quadratic factor has determinant `N(P)` at all 282 and is
+>   irreducible mod 11 at 132.
+> - The level-`𝔭` newform `g` (degree 5, 11 totally ramified) satisfies
+>   `a_P(g) ≡ χ₋₁(P)·tr ρ(Frob_P)` at 146/146 primes with `N(P) ≤ 1000`, and is not
+>   Eisenstein mod 11: `a_P ≡ 1 + N(P)` or `χ₋₁(P)(1 + N(P))` at only 15 of them.
+>
+> Consequences for the sections below:
+> - **Structural findings 1, 2 and 4, the Conclusion, and the bottom line of the Refutation
+>   are wrong** where they say both pieces are irreducible with no `K`-rational
+>   1-dimensional subquotient. The character search in `determine_lambda.m` ran on the
+>   reconstructed model, whose character is `χ₋₁·χ_g`. `χ_g` ramifies at 499, 13711 and other
+>   primes outside the moduli searched.
+> - **"ρ₁" (the piece matched by `g`) is the irreducible one; "ρ₂" is the reducible
+>   `χ₋₁ ⊕ χ₋₁χ₁₁`.** The claims that `ρ₂` is "twist-minimal / supercuspidal-like at 2" and
+>   needs level `𝔭·(2)³` are wrong: `ρ₂ ⊗ χ₋₁ = 1 ⊕ χ₁₁` is unramified at 2 and at `𝔭`. An empty
+>   cusp-form search is what a reducible piece gives.
+> - **The "corrected modularity statement" applies only to `ρ₁`.** `ρ₁ ≅ ρ̄_g ⊗ χ₋₁` on
+>   `A_true` (level `𝔭·(2)⁴` before twisting) stands, checked at 146 primes, not proved.
+> - **"Conductor at 2":** the value `c = 8` was not rechecked. It agrees with the semisimple
+>   exponents: 4 for `ρ̄_g ⊗ χ₋₁`, and 2 + 2 for `χ₋₁ ⊕ χ₋₁χ₁₁`. But the argument "additive,
+>   symmetric case, each `a₂(ρ_i) = 4`" is not valid as written.
+> - **Reproducibility:** `Genus2CurveFromIgusa` + `MinimalTwist` now return a different twist
+>   from the one behind `mod11_frobdata.txt`. `verify_twist7.m`, `identify_g.m`,
+>   `twist_sweep.m` and `ro2_search.m` mix the banked traces with a freshly computed `χ_g`, so
+>   they should not be rerun as they stand. `A_true` is reproducible and is banked.
+>
+> The older notes below are kept unchanged for the record.
+
 > **⚠️ CORRECTION (2026-06-29): the modularity match claimed in the section
 > "THE MATCH — Serre evidence obtained" (below) is a FALSE POSITIVE and is RETRACTED.**
 > On refinement, the 2-dimensional space `V` does not realize `ρ₁⊕ρ₂`: restricting the
