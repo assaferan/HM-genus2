@@ -35,6 +35,21 @@
 >   `twist_sweep.m` and `ro2_search.m` mix the banked traces with a freshly computed `χ_g`, so
 >   they should not be rerun as they stand. `A_true` is reproducible and is banked.
 >
+> **Curve A in the conditional theorem (2026-12-23).** Let `A' = A_true ⊗ χ₋₁` (the curve
+> `y² = −Fprim`). Then:
+> - **Level (proved, `curveA_level.m`).** `A'` has conductor exactly `𝔭`. Exact local
+>   minimisation gives good reduction at 2, at both primes above 11, and at every other prime
+>   of the model, with `v_𝔭(Disc) = 1`. So `N(σ') | 𝔭`, and the weight is 2.
+> - **Image and uniqueness (proved, `curveA_serre.m`).** The image of `σ'` is `GL₂(F₁₁)`
+>   (Frobenius witnesses, no GRH). Its mod-11 eigensystem is unique in `S₂(𝔭)` (dimension
+>   1102, `S₂(1) = 0`).
+> - **Torsion point (proved, `curveA_torsion_point.m`).** `A'(K)` has a point of exact order 11,
+>   checked by exact arithmetic on a quintic model that is re-checked to be `K`-isomorphic to
+>   `y² = −Fprim`. So `A'[11]^ss = 1 + χ₁₁ + σ'`.
+> - **Consequence.** If `σ'` is modular (Serre's conjecture over `Q(√5)`), then `σ' ≅ ρ̄_g` for the
+>   level-`𝔭` newform `g`. This is theorem (*) of `examples/torsion/serre_conditional_notes.md`
+>   for Curve A, with the same standing assumptions.
+>
 > The older notes below are kept unchanged for the record.
 
 > **⚠️ CORRECTION (2026-06-29): the modularity match claimed in the section

@@ -126,6 +126,11 @@ run_magma "examples/torsion/serre_unique.m (881.1 live at L = p2^4*881)" "SERRE-
 # Curve A (Q(sqrt5), (1,11)): A_true[11]^ss = chi_{-1} + chi_{-1}chi_11 + rho, and rho ~ rhobar_g (x) chi_{-1}
 # for the level-p newform g at 146 primes; from banked data, no curve reconstruction (~2 min).
 run_magma "examples/siegel/curveA_structure.m (Curve A mod-11 structure)" "CURVEA-STRUCTURE: PASS" examples/siegel/curveA_structure.m
+# Curve A twisted by chi_{-1} (A'): conductor exactly P (norm 66179), good at 2 and 11 (exact minimisation);
+# image of sigma' = GL_2(F_11) and its eigensystem unique in S_2(P) (~2 min together).
+run_magma "examples/siegel/curveA_level.m (A' conductor P)" "CURVEA-LEVEL: PASS" examples/siegel/curveA_level.m
+run_magma "examples/siegel/curveA_torsion_point.m (A'(K) has a point of order 11)" "CURVEA-TORSION: VERIFIED" examples/siegel/curveA_torsion_point.m
+run_magma "examples/siegel/curveA_serre.m (sigma' image + uniqueness in S_2(P))" "CURVEA-SERRE: PASS" examples/siegel/curveA_serre.m
 
 echo
 echo "== Magma: full-pipeline gate (needs CHIMP) =="
