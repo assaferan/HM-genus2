@@ -2,7 +2,7 @@
 // examples/torsion/serre_conditional_notes.md.
 //
 // A' := A_true (x) chi_{-1}, the curve y^2 = -Fprim(x) (curveA_true_model.m).  By
-// curveA_structure.m, A'[11]^ss = 1 + chi_11 + sigma'; by curveA_level.m, A' has conductor P
+// curveA_torsion_point.m, A'(K) has a point of order 11, so A'[11]^ss = 1 + chi_11 + sigma'; by curveA_level.m, A' has conductor P
 // (N(P) = 66179) and good reduction at 2 and at both primes above 11, so N(sigma') | P and
 // sigma' has Serre weight 2 (as for the torsion curves, notes section "Weight").
 //

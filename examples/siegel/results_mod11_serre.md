@@ -43,11 +43,12 @@
 > - **Image and uniqueness (proved, `curveA_serre.m`).** The image of `σ'` is `GL₂(F₁₁)`
 >   (Frobenius witnesses, no GRH). Its mod-11 eigensystem is unique in `S₂(𝔭)` (dimension
 >   1102, `S₂(1) = 0`).
-> - **Consequence.** If `σ'` is modular, then `σ' ≅ ρ̄_g`.
-> - **Open premise.** That `A'[11]^ss = 1 + χ₁₁ + σ'` is checked at 354 primes but not proved.
->   It needs a `K`-rational point of order 11 on `A'` (or a rational 11-isogeny), the analogue of
->   `examples/torsion/torsion_points.m`. Until then the statement for Curve A is conditional on
->   this premise as well.
+> - **Torsion point (proved, `curveA_torsion_point.m`).** `A'(K)` has a point of exact order 11,
+>   checked by exact arithmetic on a quintic model that is re-checked to be `K`-isomorphic to
+>   `y² = −Fprim`. So `A'[11]^ss = 1 + χ₁₁ + σ'`.
+> - **Consequence.** If `σ'` is modular (Serre's conjecture over `Q(√5)`), then `σ' ≅ ρ̄_g` for the
+>   level-`𝔭` newform `g`. This is theorem (*) of `examples/torsion/serre_conditional_notes.md`
+>   for Curve A, with the same standing assumptions.
 >
 > The older notes below are kept unchanged for the record.
 

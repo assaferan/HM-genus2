@@ -65,7 +65,7 @@ The paper column is filled in once the paper's numbering settles.
 | `Q(√5)` (1,11) Curve A | `examples/siegel/search_qsqrt5_gp11*.m`, `verify_curveA.m`, `data_qsqrt5_gp11.m` | `examples/siegel/results_gp11.md` | |
 | Mod-11 representations of Curve A | see `examples/siegel/results_mod11_serre.md` | `*_out.txt` next to each script | |
 | Curve A: `A[11]^ss = χ₋₁ + χ₋₁χ₁₁ + ρ` on `A_true`, `ρ ≅ ρ̄_g ⊗ χ₋₁` at 146 primes (corrects the two-irreducible-pieces claim) | `examples/siegel/curveA_structure.m`, `curveA_true_model.m` | gate | |
-| Curve A in theorem (*): `A' = A_true ⊗ χ₋₁` has conductor `𝔭`; `σ'` has image `GL₂(F₁₁)` and a unique eigensystem in `S₂(𝔭)`. **Open premise:** `1 + χ₁₁ ⊂ A'[11]^ss` checked at 354 primes, no rational 11-torsion point yet | `examples/siegel/curveA_level.m`, `curveA_serre.m` | gate | |
+| Curve A in theorem (*): `A' = A_true ⊗ χ₋₁` has conductor `𝔭` and a `K`-rational point of order 11; `σ'` has image `GL₂(F₁₁)` and a unique eigensystem in `S₂(𝔭)`, so if `σ'` is modular then `σ' ≅ ρ̄_g` | `examples/siegel/curveA_level.m`, `curveA_torsion_point.m`, `curveA_serre.m` | gate | |
 | **Source 2 — induced from `F`** | | | |
 | Goal 1: 25 of 75 entries matched to Hilbert newforms | `examples/induced/kernel_sweep.m`, `goal1_sweep.m` | `kernel_sweep_out.txt`, `goal1_results.txt` | |
 | idx 33: `A[7]` induced and irreducible | `examples/induced/goal2_image.m` | `goal2_image_out.txt` | |

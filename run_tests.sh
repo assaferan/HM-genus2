@@ -129,6 +129,7 @@ run_magma "examples/siegel/curveA_structure.m (Curve A mod-11 structure)" "CURVE
 # Curve A twisted by chi_{-1} (A'): conductor exactly P (norm 66179), good at 2 and 11 (exact minimisation);
 # image of sigma' = GL_2(F_11) and its eigensystem unique in S_2(P) (~2 min together).
 run_magma "examples/siegel/curveA_level.m (A' conductor P)" "CURVEA-LEVEL: PASS" examples/siegel/curveA_level.m
+run_magma "examples/siegel/curveA_torsion_point.m (A'(K) has a point of order 11)" "CURVEA-TORSION: VERIFIED" examples/siegel/curveA_torsion_point.m
 run_magma "examples/siegel/curveA_serre.m (sigma' image + uniqueness in S_2(P))" "CURVEA-SERRE: PASS" examples/siegel/curveA_serre.m
 
 echo
