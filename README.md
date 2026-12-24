@@ -64,7 +64,7 @@ The paper column is filled in once the paper's numbering settles.
 | `Q(√2)` (1,5) survivors and their Frobenius data | `examples/siegel/search_quadratic*.m`, `analyze_survivors.m`, `data_qsqrt2.m` | `examples/siegel/data_qsqrt2.txt` | |
 | `Q(√5)` (1,11) Curve A | `examples/siegel/search_qsqrt5_gp11*.m`, `verify_curveA.m`, `data_qsqrt5_gp11.m` | `examples/siegel/results_gp11.md` | |
 | (1,7) Manolache–Schreyer pipeline: `t ∈ P³` gives a curve with `A[7]^ss ⊇ 1 + χ₇` | `src/MS7.m`, `InversionMS7.m`, `MS7Curve.m` | `tests/test_ms7.m` (gate) | |
-| (1,11) search over cubic and biquadratic `K` (no result yet) | `examples/siegel/search_gp11_field.m` | | |
+| (1,11) search over cubic and biquadratic `K`: two curves over `Q(ζ₇)⁺` with `A[11]^ss = 1 + χ₁₁ + σ`; for the first, `σ` is ramified at five odd primes (level too large to match) | `examples/siegel/search_gp11_field.m`, `sigma_level_gp11.m`, `src/GP11Level.m` | `examples/siegel/survivors_cubic7_gp11.m` | |
 | Mod-11 representations of Curve A | see `examples/siegel/results_mod11_serre.md` | `*_out.txt` next to each script | |
 | Curve A: `A[11]^ss = χ₋₁ + χ₋₁χ₁₁ + ρ` on `A_true`, `ρ ≅ ρ̄_g ⊗ χ₋₁` at 146 primes (corrects the two-irreducible-pieces claim) | `examples/siegel/curveA_structure.m`, `curveA_true_model.m` | gate | |
 | Curve A in theorem (*): `A' = A_true ⊗ χ₋₁` has conductor `𝔭` and a `K`-rational point of order 11; `σ'` has image `GL₂(F₁₁)` and a unique eigensystem in `S₂(𝔭)`, so if `σ'` is modular then `σ' ≅ ρ̄_g` | `examples/siegel/curveA_level.m`, `curveA_torsion_point.m`, `curveA_serre.m` | gate | |

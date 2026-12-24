@@ -19,12 +19,16 @@
 //   magma -b FIELD:=cubic7   examples/siegel/search_gp11_field.m      K = Q(zeta_7)^+
 // Options: COEF:=1 (S = integral-basis combinations with coefficients in [-COEF, COEF]),
 //          MAXPTS:=400 (stage-2 budget), PREC:=200, TRIALS:=150, OUT:=<file>, STAGE1ONLY:=1,
-//          MAXCUSP:=10 (give up on an embedding after this many cusp hits; 0 = never).
+//          MAXCUSP:=10 (give up on an embedding after this many cusp hits; 0 = never),
+//          START:=1, STEP:=1 (stage 2 on points START, START+STEP, ...: split a run over processes),
+//          COEFV:="[2,1,1,1]" (per-basis-element bounds), PTSOUT:=<file> / PTSIN:=<file> (save / reload
+//          the stage-1 points).
 AttachSpec("../CHIMP/CHIMP.spec");
 import "src/GP11.m": IntertwiningMatrix, PencilFromTorsion, SurfaceQuadrics;
 import "src/InversionGP11.m": InvertGP11Fast;
 import "src/Genus2Curve.m": IgusaInvariantsInK, GeometricEndomorphismDimension;
 import "src/Reduction.m": PrimesAbove, ConductorProxy11;
+import "src/GP11Level.m": SigmaOddBadPrimes;
 SetColumns(0);
 
 if not assigned FIELD  then FIELD := "biquad25"; end if;
@@ -33,6 +37,8 @@ if not assigned MAXPTS then MAXPTS := 400; else MAXPTS := StringToInteger(MAXPTS
 if not assigned PREC   then PREC := 200; else PREC := StringToInteger(PREC); end if;
 if not assigned TRIALS then TRIALS := 150; else TRIALS := StringToInteger(TRIALS); end if;
 if not assigned MAXCUSP then MAXCUSP := 10; else MAXCUSP := StringToInteger(MAXCUSP); end if;
+if not assigned START  then START := 1; else START := StringToInteger(START); end if;
+if not assigned STEP   then STEP := 1; else STEP := StringToInteger(STEP); end if;
 if not assigned OUT    then OUT := "gp11_" cat FIELD cat "_survivors.m"; end if;
 
 Qx<X> := PolynomialRing(Rationals());
@@ -58,25 +64,47 @@ function InProperSubfield(elts)
     return d lt Degree(K);
 end function;
 
-S := [K!&+[c[i]*B[i] : i in [1..#B]] : c in CartesianPower([-COEF..COEF], #B)];
+// COEFV (optional) gives a bound per integral-basis element, e.g. COEFV:="[2,1,1,1]".
+CB := assigned COEFV select eval COEFV else [COEF : i in [1..#B]];
+S := [K!&+[c[i]*B[i] : i in [1..#B]] : c in CartesianProduct([[-CB[i]..CB[i]] : i in [1..#B]])];
 S := Setseq(Set(S));
-printf "S has %o elements; stage 1 over %o affine points\n", #S, #S^3;
+printf "S has %o elements; stage 1 over %o points of P^3\n", #S, #S^3 + #S^2 + #S + 1;
 
 // ---- stage 1: D_2 points over K ----
+// PTSIN:=<file> reloads points saved by an earlier PTSOUT:=<file> run instead of enumerating.
 Kt<t> := PolynomialRing(K);
 pts := []; seen := {};
-for a in S, b in S, c in S do
-    g := Pfaffian(IntertwiningMatrix([Kt| a, b, c, 1, t]));
-    if g eq 0 then continue; end if;
-    for r in Roots(g) do
-        P := [K| a, b, c, 1, r[1]];
-        if InProperSubfield(P) then continue; end if;
-        key := P; if key in seen then continue; end if; Include(~seen, key);
-        H := &*[Max([Abs(Conjugates(z)[j]) : z in P]) : j in [1..Degree(K)]];
-        Append(~pts, <P, H>);
+if assigned PTSIN then
+    coords := eval Read(PTSIN);   // [ [ Eltseq(x_i) : i in [1..5] ], ... ]
+    for c in coords do Append(~pts, <[K!ci : ci in c], 0>); end for;
+else
+    // All charts of P^3 for (x1:x2:x3:x4), last nonzero coordinate 1: x4 = 0 is not negligible
+    // (the Q(sqrt5) points of Curve A's search have x4 = 0).  The x4 = 1 chart is iterated
+    // lazily: with COEFV boxes it has ~10^7 points.
+    procedure AddRoots(x, ~pts, ~seen)
+        g := Pfaffian(IntertwiningMatrix([Kt| x[1], x[2], x[3], x[4], t]));
+        if g eq 0 then return; end if;
+        for r in Roots(g) do
+            P := [K| x[1], x[2], x[3], x[4], r[1]];
+            if InProperSubfield(P) then continue; end if;
+            // Each of the 10 coordinate lines {x_i = x_j = x_k = 0} lies in D_2, and points on
+            // them give no abelian surface: every such point tried over Q(zeta_7)^+ and
+            // Q(sqrt2, sqrt5) was cusp-only or a 3-fold.  Small boxes are dominated by them.
+            if #[z : z in P | z eq 0] ge 3 then continue; end if;
+            if P in seen then continue; end if; Include(~seen, P);
+            Append(~pts, <P, 0>);
+        end for;
+    end procedure;
+    for tup in CartesianPower(S, 3) do AddRoots([K| tup[1], tup[2], tup[3], 1], ~pts, ~seen); end for;
+    for x in [[K| a, b, 1, 0] : a in S, b in S] cat [[K| a, 1, 0, 0] : a in S] cat [[K| 1, 0, 0, 0]] do
+        AddRoots(x, ~pts, ~seen);
     end for;
-end for;
+end if;
+pts := [ <p[1], &*[Max([Abs(Conjugates(z)[j]) : z in p[1]]) : j in [1..Degree(K)]]> : p in pts ];
 Sort(~pts, func<x, y | x[2] - y[2]>);
+if assigned PTSOUT then
+    PrintFile(PTSOUT, Sprint([ [ Eltseq(z) : z in p[1] ] : p in pts ]) : Overwrite := true);
+end if;
 printf "stage 1: %o genuine D_2 points over K\n", #pts;
 if assigned STAGE1ONLY then quit; end if;
 
@@ -113,7 +141,7 @@ CC := ComplexFieldExtra(PREC);
 embs := [hom<K -> CC | CC!Conjugates(K.1 : Precision := PREC)[j]> : j in [1..Degree(K)]];
 PrintFile(OUT, Sprintf("// %o: survivors <P, Igusa invariants, height, conductor proxy>", FIELD) : Overwrite := true);
 nsurv := 0;
-for i in [1..Min(MAXPTS, #pts)] do
+for i in [START..Min(MAXPTS, #pts) by STEP] do
     P := pts[i][1];
     printf "[%o/%o] H=%o ", i, Min(MAXPTS, #pts), RealField(6)!pts[i][2];
     ok := true;
@@ -129,7 +157,8 @@ for i in [1..Min(MAXPTS, #pts)] do
             QI := IgusaInvariantsInK(tau, K, emb); got := true; break;
         catch e;
             Append(~why, Position(e`Object, "CUSP-ONLY") gt 0 select "cusp-only"
-                         else Position(e`Object, "not recognized") gt 0 select "unrecognized" else "error");
+                         else Position(e`Object, "not recognized") gt 0 select "unrecognized"
+                         else "error: " cat e`Object[1..Min(#e`Object, 120)]);
         end try;
         // Degeneracy (a boundary point) is algebraic, so it holds at every conjugate embedding:
         // after one cusp-only embedding, skip the rest.
@@ -143,6 +172,11 @@ for i in [1..Min(MAXPTS, #pts)] do
     sz, bad := ConductorProxy11(QI, K);
     nsurv +:= 1;
     printf "SURVIVOR, conductor proxy %o\n", sz;
+    // odd bad primes with 11 not dividing v(I10): sigma may be ramified there (test them with
+    // sigma_level_gp11.m); none means sigma is unramified outside 2 and 11.
+    sb, unf := SigmaOddBadPrimes(QI, K);
+    printf "    odd bad primes (N(P), v(I10)): %o; to test: %o%o\n", [<b[2], b[3]> : b in sb],
+           [b[2] : b in sb | b[3] mod 11 ne 0], #unf gt 0 select " (unfactored cofactor)" else "";
     PrintFile(OUT, Sprintf("<%o, %o, %o, %o>,", P, QI, RealField(6)!pts[i][2], sz));
 end for;
 printf "GP11-FIELD: %o survivors over %o -> %o\n", nsurv, FIELD, OUT;
