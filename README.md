@@ -63,10 +63,13 @@ The paper column is filled in once the paper's numbering settles.
 | (1,11) Gross–Popescu pipeline | `src/GP11Curve.m` | `tests/test_gp11.m` | |
 | `Q(√2)` (1,5) survivors and their Frobenius data | `examples/siegel/search_quadratic*.m`, `analyze_survivors.m`, `data_qsqrt2.m` | `examples/siegel/data_qsqrt2.txt` | |
 | `Q(√5)` (1,11) Curve A | `examples/siegel/search_qsqrt5_gp11*.m`, `verify_curveA.m`, `data_qsqrt5_gp11.m` | `examples/siegel/results_gp11.md` | |
+| (1,7) Manolache–Schreyer pipeline: `t ∈ P³` gives a curve with `A[7]^ss ⊇ 1 + χ₇` | `src/MS7.m`, `InversionMS7.m`, `MS7Curve.m` | `tests/test_ms7.m` (gate) | |
+| (1,11) search over cubic and biquadratic `K` (no result yet) | `examples/siegel/search_gp11_field.m` | | |
 | Mod-11 representations of Curve A | see `examples/siegel/results_mod11_serre.md` | `*_out.txt` next to each script | |
 | Curve A: `A[11]^ss = χ₋₁ + χ₋₁χ₁₁ + ρ` on `A_true`, `ρ ≅ ρ̄_g ⊗ χ₋₁` at 146 primes (corrects the two-irreducible-pieces claim) | `examples/siegel/curveA_structure.m`, `curveA_true_model.m` | gate | |
 | Curve A in theorem (*): `A' = A_true ⊗ χ₋₁` has conductor `𝔭` and a `K`-rational point of order 11; `σ'` has image `GL₂(F₁₁)` and a unique eigensystem in `S₂(𝔭)`, so if `σ'` is modular then `σ' ≅ ρ̄_g` | `examples/siegel/curveA_level.m`, `curveA_torsion_point.m`, `curveA_serre.m` | gate | |
 | **Source 2 — induced from `F`** | | | |
+| Screen for `A[p] ≅ Ind σ` over real quadratic `F` (no mod-p-only example found) | `examples/induced/screen_induced_F.m`, `search_small_F.py` | control: `screen_F_control.m` | |
 | Goal 1: 25 of 75 entries matched to Hilbert newforms | `examples/induced/kernel_sweep.m`, `goal1_sweep.m` | `kernel_sweep_out.txt`, `goal1_results.txt` | |
 | idx 33: `A[7]` induced and irreducible | `examples/induced/goal2_image.m` | `goal2_image_out.txt` | |
 | idx 33: images contain `SL₂(F₄₉)` | `examples/induced/goal2_step3.m` | `goal2_step3_out.txt` | |
@@ -98,8 +101,9 @@ Detailed write-ups: `examples/torsion/results_torsion_hmf.md`, `examples/induced
 | `Reduction.m`     | Good-reduction-at-5 filter, conductor (per-prime over a number field), minimal quadratic twist, Frobenius polynomials. |
 | `Heights.m`       | Enumerate `P³(K)` points (`K` quadratic) by increasing Weil height. |
 | `GP11.m`          | Gross–Popescu (1,11) construction: Heisenberg generators, intertwining matrix, `PencilFromTorsion`, early finite-diff inversion (superseded). |
-| `InversionGP11.m` | Production (1,11) inversion: analytic-Jacobian port of `InversionFast.m`. `InvertGP11Fast`. |
+| `InversionGP11.m` | Production (1,11) inversion: analytic-Jacobian port of `InversionFast.m`. `InvertGP11Fast`; rejects Newton runs that drift to a cusp (linear convergence). |
 | `GP11Curve.m`     | (1,11) driver: D₂ torsion point → pencil → `τ` → genus-2 curve. |
+| `MS7.m`, `InversionMS7.m`, `MS7Curve.m` | (1,7) analogue from Manolache–Schreyer: `t ∈ P³` → 21 cubics in `P⁶` → `τ` → genus-2 curve. |
 
 Searches over the Siegel moduli spaces live in `examples/siegel/`: `search_quadratic.m`
 (screen `ℚ(√2)`-points by height, keep genuine-`K`, simple, potential-good-at-5 curves) and

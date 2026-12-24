@@ -130,7 +130,8 @@ end function;
 // the winner at full precision. Input: the pencil v,w (length-6 over CC). Returns <tau, |R|>.
 function InvertGP11Fast(v, w, CC : trials := 100, search_prec := 0, verbose := false,
                         basin_thresh := 1e-6, polish_iters := 40, search_iters := 50,
-                        stag_rel := 1e-3, stag_floor := 1e-3, stag_win := 4, resample := 10)
+                        stag_rel := 1e-3, stag_floor := 1e-3, stag_win := 4, resample := 10,
+                        cusp_check := true, max_cusp := 0)
     prec := Precision(CC);
     sp := search_prec gt 0 select search_prec else Max(30, Min(prec, 40));
     CCs := ComplexFieldExtra(sp); iis := CCs.1;
@@ -140,7 +141,7 @@ function InvertGP11Fast(v, w, CC : trials := 100, search_prec := 0, verbose := f
                              (Random(-50,50)+iis*Random(10,40))/100 ] : kk in [1..6] ] >;
     zs := NewZs();
     Nscore := Max(14, Ceiling(Sqrt(sp/4)));
-    best := []; bestR := Infinity();
+    best := []; bestR := Infinity(); ncusp := 0;
     for trial in [1..trials] do
         // Redraw the sample points every `resample` restarts. The true tau zeroes the
         // residual for ANY z, but the spurious local minima do depend on the sample: an
@@ -162,11 +163,32 @@ function InvertGP11Fast(v, w, CC : trials := 100, search_prec := 0, verbose := f
                                stag_rel := stag_rel, stag_floor := stag_floor, stag_win := stag_win);
         pd := Imaginary(ts[1]) gt 0 and Imaginary(ts[1])*Imaginary(ts[3]) - Imaginary(ts[2])^2 gt 0;
         r := pd select ResNorm11(qsS, dqsS, zs, ts[1], ts[2], ts[3], Nscore, CCs) else Infinity();
+        // Cusp check. Newton can slide toward a cusp of the Siegel space, where the residual
+        // decays like exp(-c*Im tau) with no actual zero: the iteration then converges LINEARLY
+        // (|R| falls by a constant factor, ~e, per step while Im tau grows), and such a point
+        // would pass basin_thresh. A true zero converges quadratically. One more full-precision
+        // (at sp) Newton step from a sub-threshold point separates the two: a ratio below 1e-3
+        // (or hitting the precision floor) is a true basin; a ratio near 0.37 is a cusp.
+        if cusp_check and pd and r lt basin_thresh then
+            ts2, r2 := FindTauFast11(qsS, dqsS, ts, zs, CCs : iters := 2, coarse := false,
+                                     lm_floor := 0, tol_pow := sp - 8);
+            if not (r2 lt r*1e-3 or r2 lt 10^(-(sp-10))) then
+                if verbose then printf "trial %o: cusp (|R| %o -> %o), rejected\n", trial,
+                    RealField(6)!r, RealField(6)!r2; end if;
+                ncusp +:= 1;
+                // max_cusp > 0: give up once the restarts keep landing on cusps -- in practice the
+                // mark of a degenerate (boundary) point with no finite tau at all.
+                error if max_cusp gt 0 and ncusp ge max_cusp,
+                    Sprintf("InvertGP11Fast: CUSP-ONLY (%o cusp hits in %o trials)", ncusp, trial);
+                continue;
+            end if;
+            ts := ts2; r := r2;
+        end if;
         if pd and r lt bestR then bestR := r; best := ts; end if;
         if verbose then printf "trial %o: posdef=%o |R|=%o\n", trial, pd, pd select RealField(6)!r else r; end if;
         if pd and r lt basin_thresh then break; end if;
     end for;
-    error if #best eq 0, "InvertGP11Fast: no positive-definite tau found; increase trials";
+    error if #best eq 0, Sprintf("InvertGP11Fast: no positive-definite non-cusp tau found (%o cusp hits); increase trials", ncusp);
     if bestR ge basin_thresh then
         // No basin found in the (cheap) search phase. Do NOT polish: the full-precision
         // polish with coarse:=false ramps the lattice truncation N to maximum and iterates
