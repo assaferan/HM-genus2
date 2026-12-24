@@ -139,6 +139,7 @@ if [ "${RUN_CHIMP_TESTS:-1}" != "1" ]; then
 elif [ -f "../CHIMP/CHIMP.spec" ]; then
   # tests/test.m imports Genus2Curve from src/; it prints "PASS: ..." and errors otherwise.
   run_magma "tests/test.m (x in P^3 -> genus-2 curve, 5-isogeny)" "PASS: Jac(C) admits a rational cyclic 5-isogeny" tests/test.m
+  run_magma "tests/test_ms7.m ((1,7) pipeline: t in P^3 -> genus-2 curve, 1+chi_7 shape)" "PASS: MS7 pipeline" tests/test_ms7.m
 else
   skip "../CHIMP/CHIMP.spec not found -- full-pipeline test needs CHIMP as a sibling checkout"
 fi
