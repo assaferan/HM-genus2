@@ -60,7 +60,7 @@ The paper column is filled in once the paper's numbering settles.
 |---|---|---|---|
 | **Source 1 — Siegel moduli** | | | |
 | `x ∈ P³` gives a curve whose Jacobian has a rational cyclic 5-isogeny | `src/Genus2Curve.m` | `tests/test.m` (gate) | |
-| (1,11) Gross–Popescu pipeline | `src/GP11Curve.m` | `tests/test_gp11.m` | |
+| (1,11) Gross–Popescu pipeline | `src/GP11Curve.m` | `tests/test_gp11.m` | Curve 1 over Q(ζ7)^+: invariants match the banked survivor, F_11 root of L_P mod 11 at 22/22 primes (~10 min, not gated) |
 | `Q(√2)` (1,5) survivors and their Frobenius data | `examples/siegel/search_quadratic*.m`, `analyze_survivors.m`, `data_qsqrt2.m` | `examples/siegel/data_qsqrt2.txt` | |
 | `Q(√5)` (1,11) Curve A | `examples/siegel/search_qsqrt5_gp11*.m`, `verify_curveA.m`, `data_qsqrt5_gp11.m` | `examples/siegel/results_gp11.md` | |
 | (1,7) Manolache–Schreyer pipeline: `t ∈ P³` gives a curve with `A[7]^ss ⊇ 1 + χ₇` | `src/MS7.m`, `InversionMS7.m`, `MS7Curve.m` | `tests/test_ms7.m` (gate) | |
