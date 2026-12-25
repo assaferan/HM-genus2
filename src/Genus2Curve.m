@@ -11,8 +11,13 @@
 // embeddings and uses the first that works; Embedding := i forces the i-th. Different
 // (working) embeddings give Galois-conjugate curves. The curve is reconstructed from
 // its absolute Igusa invariants (recognized in K) and, when K != Q, descended to K
-// via Mestre's algorithm. A model over K exists iff the Mestre conic has a K-point;
-// the Igusa invariants always lie in K (the field of moduli).
+// via Mestre's algorithm. A model over K exists iff the Mestre conic has a K-point.
+// The Igusa invariants of the principally polarized [tau|I] lie in K only when the
+// isotropic subgroup of the polarization kernel that [tau|I] corresponds to is defined
+// over K. That held over Q, the quadratic fields, Q(zeta_7)^+ and the biquadratic
+// fields used so far, but apparently not for the (1,11) point [1,2,3,4,a] over an S4
+// quartic, whose invariants are not recognized in degree <= 48 (see tests/test_gp11.m).
+// Prefer Galois fields K.
 AttachSpec("../CHIMP/CHIMP.spec");
 import "InversionFast.m": x_to_tau_fast;
 
