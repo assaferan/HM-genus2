@@ -88,20 +88,31 @@ end function;
 function TwistDelta(f, K : Bound := 1200, Extra := [2, 7, 11])
     OK := Integers(K);
     D := OK!Discriminant(f);
-    S := {t[1] : t in Factorization(D*OK)} join &join[{Q[1] : Q in Decomposition(OK, p)} : p in Extra];
+    // A Mestre model can have a discriminant of thousands of digits: factor its norm with
+    // bounded effort. Each composite cofactor c left over contributes the generator of
+    // gcd(D, c) as one extra generator (exact unless delta is divisible by only some of
+    // the primes of c); the caller's sign check catches a wrong twist.
+    fac, _, unf := Factorization(Integers()!Abs(Norm(D)) : ECMLimit := 5000, MPQSLimit := 60, Proof := false);
+    S := &join([{Q[1] : Q in Decomposition(OK, t[1]) | Valuation(D, Q[1]) gt 0} : t in fac] cat [{}])
+         join &join[{Q[1] : Q in Decomposition(OK, p)} : p in Extra];
     S := Setseq(S);
+    extra := [];
+    for c in (assigned unf select unf else []) do
+        ok, g := IsPrincipal(D*OK + c*OK);
+        if ok then Append(~extra, K!g); end if;
+    end for;
     data := [];
     for p in PrimesUpTo(Bound) do
         if p eq 11 then continue; end if;
         for Q in Decomposition(OK, p) do
             P := Q[1];
-            if Norm(P) gt Bound or P in S then continue; end if;
+            if Norm(P) gt Bound or P in S or exists{g : g in extra | Valuation(g, P) ne 0} then continue; end if;
             e := SignAt(f, P);
             if e ne 0 then Append(~data, <P, e>); end if;
         end for;
     end for;
     U, mU := SUnitGroup(S);
-    gens := [K!mU(U.i) : i in [1..Ngens(U)]];
+    gens := [K!mU(U.i) : i in [1..Ngens(U)]] cat extra;
     function sym(a, P)
         k, red := ResidueClassField(P);
         return IsSquare(red(OK!(a*Denominator(a)^2))) select 0 else 1;
